@@ -638,7 +638,7 @@
         <a href="#contact">Контакты</a>
       </nav>
       <div class="header-actions">
-        <a href="#contact" class="phone-link">+7 (911) 000-00-00</a>
+        <a href="tel:+79521171824" class="phone-link" data-goal="phone_click">+7 (952) 117-18-24</a>
         <a href="#price" class="btn btn-gold">Рассчитать</a>
       </div>
     </div>
@@ -1170,6 +1170,15 @@
                   <option>Изделие из стекла</option>
                 </select>
               </div>
+              <div class="field"><label for="channel">Где вам удобнее общаться</label>
+                <select id="channel" name="channel">
+                  <option>Позвонить по телефону</option>
+                  <option>Telegram</option>
+                  <option>MAX</option>
+                  <option>ВКонтакте</option>
+                  <option>Авито</option>
+                </select>
+              </div>
               <div class="field"><label for="comment">Размер и пожелания</label><textarea id="comment" name="comment" rows="3" placeholder="Например: арка 60×120 в ванную, тёплый свет"></textarea></div>
               <div class="field"><label for="photo">Фото места или эскиз</label><input id="photo" name="photo" type="file" accept="image/*"><span class="file-hint">Необязательно, но так расчёт будет точнее</span></div>
               <button type="submit" class="btn btn-gold" style="align-self:flex-start">Отправить заявку <span class="arr">→</span></button>
@@ -1185,10 +1194,10 @@
               <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15l-1.2 4 4.2-1.1A10 10 0 1 0 12 2Zm0 4.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z"/></svg>MAX</a>
             </div>
             <dl class="info glass">
-              <div class="row"><dt>Телефон</dt><dd>+7 (911) 000-00-00</dd></div>
+              <div class="row"><dt>Телефон</dt><dd><a href="tel:+79521171824" data-goal="phone_click">+7 (952) 117-18-24</a></dd></div>
               <div class="row"><dt>Группа ВК</dt><dd><a href="https://vk.ru/zerkalo_39" target="_blank" rel="noopener">vk.ru/zerkalo_39</a></dd></div>
               <div class="row"><dt>Город</dt><dd>Калининград</dd></div>
-              <div class="row"><dt>Режим работы</dt><dd>Уточняется</dd></div>
+              <div class="row"><dt>Режим работы</dt><dd>Ежедневно, 9:00–22:00</dd></div>
             </dl>
             <div class="geo">
               <h3>Где работаем</h3>
@@ -1389,6 +1398,7 @@
         name: document.getElementById('name').value,
         phone: phone.value,
         what: document.getElementById('what').value,
+        channel: document.getElementById('channel').value,
         comment: document.getElementById('comment').value,
         photo: photo,
         page: location.href
