@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Миралл — мастерская зеркал и стекла на заказ в Калининграде с 2012 года. Зеркала с подсветкой и без, от 4 200 ₽ за м², изготовление 4–7 дней.">
+<meta property="og:title" content="Миралл — зеркала с подсветкой на заказ в Калининграде">
+<meta property="og:description" content="Зеркала с подсветкой и без, панели, стекло. С 2012 года. Изготовление 4–7 дней.">
+<meta property="og:image" content="https://miralls39.ru/img/archon.jpg">
+<meta property="og:url" content="https://miralls39.ru/">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="logo-badge.png">
+<link rel="canonical" href="https://miralls39.ru/">
+<title>Миралл — зеркала с подсветкой</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Layout: тёмная мастерская со стеклом и светом — скруглённые «зеркальные» панели, арочные рамы для фото, золото логотипа как свет */
+  :root{
+    --bg:#09090a;
+    --bg-2:#111113;
+    --bg-3:#19191c;
+    --glass: rgba(255,250,240,0.035);
+    --glass-2: rgba(255,250,240,0.06);
+    --line: rgba(234,231,221,0.10);
+    --line-strong: rgba(234,231,221,0.18);
+    --gold-1:#b8873f;
+    --gold-2:#e8c877;
+    --gold-3:#f6e3ab;
+    --glow: rgba(232,200,119,0.45);
+    --glow-soft: rgba(232,200,119,0.14);
+    --ink-on-gold:#161207;
+    --ivory:#f7f3eb;
+    --text:#ece7dd;
+    --text-dim:#aaa59c;
+    --text-mute:#8a857b;
+    --shade: rgba(17,17,19,0.72);
+    --display:'Unbounded', 'Arial Black', sans-serif;
+    --body:'Manrope', 'Segoe UI', Arial, sans-serif;
+    --r-sm: 12px;
+    --r: 20px;
+    --r-lg: 32px;
+    --arch: 999px 999px var(--r-lg) var(--r-lg);
+    --container: 1200px;
+    --pad: clamp(18px, 5vw, 64px);
+    color-scheme: dark;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; scroll-padding-top: calc(104px + env(safe-area-inset-top,0px)); }
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:var(--body); font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden; position:relative;
+  }
+  /* фон: два мягких золотых пятна света и зерно */
+  body::after{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(600px 420px at 85% 8%, rgba(232,200,119,0.10), transparent 70%),
+      radial-gradient(520px 520px at 6% 62%, rgba(184,135,63,0.08), transparent 70%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  body::before{ content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:60; background:var(--bg); }
+  img{ max-width:100%; display:block; }
+  [hidden]{ display:none !important; }
+  a{ color:inherit; text-decoration:none; }
+  button{ font-family:inherit; cursor:pointer; }
+  ::selection{ background:var(--gold-1); color:var(--bg); }
+  h1,h2,h3,h4{ font-family:var(--display); font-weight:600; margin:0; letter-spacing:-0.01em; text-wrap:balance; }
+  p{ margin:0; }
+  :focus-visible{ outline:2px solid var(--gold-2); outline-offset:3px; }
+
+  .container{ max-width:var(--container); margin:0 auto; padding-left:var(--pad); padding-right:var(--pad); }
+  .gold-text{ background:linear-gradient(120deg, var(--gold-1), var(--gold-3) 45%, var(--gold-2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  /* панель с золотой градиентной кромкой */
+  .panel{
+    border:1px solid transparent; border-radius:var(--r);
+    background:
+      linear-gradient(var(--bg-2), var(--bg-2)) padding-box,
+      linear-gradient(140deg, rgba(246,227,171,.55), rgba(255,255,255,.06) 35%, rgba(255,255,255,.04) 65%, rgba(184,135,63,.5)) border-box;
+  }
+  .glass{
+    background:var(--glass); border:1px solid var(--line); border-radius:var(--r);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  }
+  .kicker{ display:inline-flex; align-items:center; gap:10px; font-size:.78rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-2); }
+  .kicker::before{ content:""; width:22px; height:1px; background:var(--gold-2); transform:rotate(-60deg); }
+
+  /* ---------- header: плавающая стеклянная панель ---------- */
+  header{ position:sticky; top:env(safe-area-inset-top,0px); z-index:50; padding-top:12px; }
+  .header-bar{
+    display:flex; align-items:center; justify-content:space-between; gap:18px;
+    height:68px; padding:0 10px 0 10px; border-radius:999px;
+    background:var(--shade); border:1px solid var(--line-strong);
+    backdrop-filter:blur(16px) saturate(1.2); -webkit-backdrop-filter:blur(16px) saturate(1.2);
+    box-shadow:0 12px 40px -16px rgba(0,0,0,.8);
+  }
+  .brand{ display:flex; align-items:center; gap:12px; flex:none; }
+  .brand img{ width:50px; height:50px; flex:none; border-radius:50%; box-shadow:0 0 0 1px rgba(232,200,119,.35), 0 0 22px -4px var(--glow); }
+  .brand-word{ display:flex; flex-direction:column; line-height:1.1; }
+  .brand-word b{ font-family:var(--display); font-weight:700; font-size:1rem; letter-spacing:.06em; }
+  .brand-word small{ font-size:.72rem; color:var(--text-mute); letter-spacing:.04em; white-space:nowrap; }
+  @media (max-width:1520px){ .brand-word small{ display:none; } }
+  nav.primary-nav{ display:flex; align-items:center; gap:4px; }
+  nav.primary-nav a{ font-size:.9rem; color:var(--text-dim); padding:8px 13px; border-radius:999px; transition:color .2s, background .2s; white-space:nowrap; }
+  nav.primary-nav a:hover, nav.primary-nav a:focus-visible{ color:var(--text); background:var(--glass-2); }
+  .header-actions{ display:flex; align-items:center; gap:14px; }
+  .phone-link{ font-size:.92rem; font-weight:700; white-space:nowrap; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 26px; border-radius:999px; font-size:.95rem; font-weight:700; border:1px solid transparent; transition:transform .2s ease, box-shadow .25s ease, border-color .2s, color .2s; }
+  .btn-gold{ background:linear-gradient(135deg, var(--gold-1), var(--gold-2) 60%, var(--gold-3)); color:var(--ink-on-gold); box-shadow:0 10px 30px -12px var(--glow); }
+  .btn-gold:hover, .btn-gold:focus-visible{ transform:translateY(-1px); box-shadow:0 14px 36px -10px var(--glow); }
+  .btn-ghost{ border-color:var(--line-strong); color:var(--text); background:var(--glass); }
+  .btn-ghost:hover, .btn-ghost:focus-visible{ border-color:var(--gold-2); color:var(--gold-2); }
+  .btn .arr{ display:inline-block; transition:transform .2s; }
+  .btn:hover .arr{ transform:translateX(3px); }
+  .header-bar .btn{ padding:12px 20px; }
+
+  /* ---------- hero ---------- */
+  .hero{ position:relative; padding-block:clamp(36px,6vw,72px) clamp(56px,7vw,96px); }
+  .hero-grid{ display:grid; grid-template-columns:1.08fr .92fr; gap:clamp(32px,6vw,80px); align-items:center; }
+  .hero-copy{ min-width:0; display:flex; flex-direction:column; gap:22px; }
+  .hero-title, .hero-title-reflection{ font-size:clamp(2.4rem,5.4vw,4.6rem); line-height:1.02; }
+  .hero-title-reflection{ font-family:var(--display); font-weight:600; transform:scaleY(-1); margin-top:-18px; height:.85em; overflow:hidden; display:flex; align-items:flex-end;
+    -webkit-mask-image:linear-gradient(to bottom, rgba(0,0,0,.28), transparent 85%); mask-image:linear-gradient(to bottom, rgba(0,0,0,.28), transparent 85%); user-select:none; pointer-events:none; }
+  .lede{ max-width:46ch; color:var(--text-dim); font-size:1.06rem; }
+  .hero-cta-row{ display:flex; gap:12px; flex-wrap:wrap; }
+  .hero-trust{ display:flex; align-items:center; gap:14px; color:var(--text-mute); font-size:.88rem; }
+  .hero-trust .dots{ display:flex; }
+  .hero-trust .dots img{ width:34px; height:34px; border-radius:50%; object-fit:cover; border:2px solid var(--bg); margin-left:-10px; }
+  .hero-trust .dots img:first-child{ margin-left:0; }
+
+  .demo{ position:relative; display:flex; flex-direction:column; align-items:center; gap:18px; min-width:0; }
+  .demo-stage{ position:relative; width:min(380px, 100%); }
+  .demo-frame{ position:relative; aspect-ratio:3/4.4; border-radius:var(--arch); overflow:hidden; isolation:isolate; padding:3px; }
+  /* вращающаяся золотая кромка: включается вместе с подсветкой */
+  .demo-frame::before{ content:""; position:absolute; inset:-50%; z-index:-1;
+    background:conic-gradient(from 0deg, transparent 0 20%, var(--gold-3) 30%, var(--gold-1) 40%, transparent 55% 70%, var(--gold-2) 85%, transparent);
+    opacity:.18; animation:spin 9s linear infinite; transition:opacity .7s; }
+  .demo.is-on .demo-frame::before{ opacity:1; }
+  .demo-inner{ position:relative; width:100%; height:100%; border-radius:var(--arch); overflow:hidden; background:var(--bg-3); }
+  .demo-inner img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity .8s ease; }
+  .demo-inner .on{ opacity:0; }
+  .demo.is-on .demo-inner .on{ opacity:1; }
+  .demo-halo{ position:absolute; inset:8% -6% -4%; z-index:-2; border-radius:var(--arch); background:radial-gradient(closest-side, var(--glow), transparent); filter:blur(30px); opacity:0; transition:opacity .8s; }
+  .demo.is-on .demo-halo{ opacity:.9; }
+  @keyframes spin{ to{ transform:rotate(1turn); } }
+  .float-chip{ position:absolute; z-index:2; padding:12px 16px; border-radius:var(--r-sm); background:rgba(17,17,19,.72); border:1px solid var(--line-strong); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 18px 40px -18px rgba(0,0,0,.9); }
+  .float-chip b{ display:block; font-family:var(--display); font-size:1.05rem; font-weight:600; color:var(--gold-3); white-space:nowrap; }
+  .float-chip span{ font-size:.78rem; color:var(--text-dim); white-space:nowrap; }
+  .chip-a{ left:-34px; top:18%; animation:bob 6s ease-in-out infinite; }
+  .chip-b{ right:-28px; bottom:16%; animation:bob 7s ease-in-out -2s infinite; }
+  @keyframes bob{ 50%{ transform:translateY(-8px); } }
+  .light-switch{ display:flex; align-items:center; gap:12px; background:var(--glass-2); border:1px solid var(--line-strong); padding:10px 18px 10px 10px; border-radius:999px; color:var(--text); font-size:.92rem; font-weight:700; }
+  .switch-track{ width:46px; height:26px; border-radius:999px; background:var(--bg-2); position:relative; border:1px solid var(--line-strong); flex:none; }
+  .switch-thumb{ position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:var(--text-dim); transition:transform .3s cubic-bezier(.3,1.4,.5,1), background .3s; }
+  .light-switch[aria-pressed="true"] .switch-thumb{ transform:translateX(20px); background:linear-gradient(135deg, var(--gold-1), var(--gold-3)); box-shadow:0 0 12px var(--gold-2); }
+  .demo-note{ font-size:.85rem; color:var(--text-mute); text-align:center; max-width:32ch; }
+
+  /* ---------- бегущая строка ---------- */
+  .ticker{ border-block:1px solid var(--line); background:linear-gradient(90deg, var(--bg), var(--bg-2), var(--bg)); overflow:hidden; padding-block:18px; }
+  .ticker-track{ display:flex; gap:28px; width:max-content; animation:ticker 40s linear infinite; }
+  .ticker-track span{ font-family:var(--display); font-size:clamp(1rem,2vw,1.35rem); font-weight:500; color:var(--text-dim); white-space:nowrap; display:flex; align-items:center; gap:28px; }
+  .ticker-track span::after{ content:""; width:9px; height:9px; transform:rotate(45deg); background:linear-gradient(135deg, var(--gold-1), var(--gold-3)); border-radius:2px; box-shadow:0 0 10px var(--glow); }
+  .ticker-track span.hl{ color:var(--gold-2); }
+  @keyframes ticker{ to{ transform:translateX(-50%); } }
+
+  /* ---------- факты ---------- */
+  .facts{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:clamp(48px,7vw,80px); }
+  .fact{ padding:24px 22px; display:flex; flex-direction:column; gap:6px; min-width:0; position:relative; overflow:hidden; }
+  .fact b{ font-family:var(--display); font-weight:600; font-size:clamp(1.6rem,3vw,2.2rem); line-height:1.1; }
+  .fact span{ color:var(--text-dim); font-size:.92rem; }
+  .fact::after{ content:""; position:absolute; right:-30px; top:-30px; width:90px; height:90px; border-radius:50%; background:radial-gradient(closest-side, var(--glow-soft), transparent); }
+
+  /* ---------- sections ---------- */
+  section{ padding-block:clamp(64px,9vw,112px); position:relative; }
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; gap:18px 32px; margin-bottom:clamp(30px,5vw,48px); flex-wrap:wrap; }
+  .section-head > div{ display:flex; flex-direction:column; gap:12px; }
+  .section-head h2{ font-size:clamp(1.8rem,3.6vw,2.8rem); max-width:18ch; }
+  .section-head p{ color:var(--text-dim); max-width:42ch; }
+
+  /* ---------- gallery ---------- */
+  .filters{ display:inline-flex; flex-wrap:wrap; gap:6px; margin-bottom:28px; padding:6px; border-radius:999px; background:var(--glass); border:1px solid var(--line); }
+  .filters button{ background:transparent; color:var(--text-dim); border:0; padding:10px 18px; border-radius:999px; font-size:.9rem; font-weight:700; transition:background .2s, color .2s; }
+  .filters button:hover{ color:var(--text); }
+  .filters button[aria-pressed="true"]{ background:linear-gradient(135deg, var(--gold-1), var(--gold-2)); color:var(--ink-on-gold); box-shadow:0 6px 20px -8px var(--glow); }
+  .gallery{ columns:3 280px; column-gap:18px; }
+  .gallery-empty{ padding:clamp(24px,4vw,40px); display:flex; flex-direction:column; align-items:flex-start; gap:12px; max-width:620px; }
+  .gallery-empty[hidden]{ display:none; }
+  .gallery-empty b{ font-family:var(--display); font-size:1.25rem; }
+  .gallery-empty p{ color:var(--text-dim); }
+  .work{ break-inside:avoid; margin:0 0 18px; position:relative; display:block; width:100%; padding:0; border:0; background:var(--bg-3); border-radius:var(--r); overflow:hidden; text-align:left; color:var(--text); isolation:isolate; }
+  .work::after{ content:""; position:absolute; inset:0; border-radius:inherit; box-shadow:inset 0 0 0 1px rgba(255,255,255,.08); transition:box-shadow .3s; pointer-events:none; }
+  .work:hover::after, .work:focus-visible::after{ box-shadow:inset 0 0 0 1px var(--gold-2), 0 0 40px -6px var(--glow); }
+  .work figure{ margin:0; }
+  .work img{ width:100%; height:auto; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+  .work:hover img{ transform:scale(1.04); }
+  .work figcaption{ position:absolute; left:10px; right:10px; bottom:10px; padding:12px 14px; border-radius:var(--r-sm); background:rgba(12,12,13,.66); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,.08); font-size:.9rem; font-weight:700; line-height:1.35; }
+  .work figcaption small{ display:block; font-weight:500; color:var(--gold-3); font-size:.8rem; margin-top:3px; }
+  .work .zoom{ position:absolute; top:12px; right:12px; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(12,12,13,.6); border:1px solid rgba(255,255,255,.12); color:var(--gold-3); font-size:1.1rem; opacity:0; transform:scale(.8); transition:opacity .25s, transform .25s; }
+  .work:hover .zoom, .work:focus-visible .zoom{ opacity:1; transform:none; }
+  .gallery-note{ margin-top:8px; font-size:.88rem; color:var(--text-mute); }
+  .more-wrap{ display:flex; justify-content:center; margin-top:28px; }
+  .more-wrap[hidden]{ display:none; }
+
+  .lightbox{ position:fixed; inset:0; z-index:100; background:rgba(5,5,6,.94); backdrop-filter:blur(8px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    padding:calc(64px + env(safe-area-inset-top,0px)) max(16px, env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px)); }
+  .lightbox img{ max-height:76vh; max-width:100%; width:auto; border-radius:var(--r); box-shadow:0 30px 80px -30px var(--glow); }
+  .lightbox p{ color:var(--text); font-weight:700; text-align:center; max-width:60ch; }
+  .lb-btn{ position:absolute; background:var(--glass-2); border:1px solid var(--line-strong); color:var(--text); width:48px; height:48px; border-radius:50%; font-size:1.3rem; display:flex; align-items:center; justify-content:center; }
+  .lb-btn:hover{ border-color:var(--gold-2); color:var(--gold-2); }
+  .lb-close{ top:calc(12px + env(safe-area-inset-top,0px)); right:max(16px, env(safe-area-inset-right,0px)); }
+  .lb-prev{ left:max(16px, env(safe-area-inset-left,0px)); top:50%; }
+  .lb-next{ right:max(16px, env(safe-area-inset-right,0px)); top:50%; }
+
+  /* ---------- services ---------- */
+  .services{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .service{ padding:10px; display:flex; flex-direction:column; gap:0; min-width:0; transition:transform .3s ease; }
+  .service:hover{ transform:translateY(-4px); }
+  .service .ph{ border-radius:calc(var(--r) - 6px); overflow:hidden; aspect-ratio:4/3.4; }
+  .service:nth-child(2) .ph{ border-radius:var(--arch); }
+  .service .ph img{ width:100%; height:100%; object-fit:cover; }
+  .service .tx{ padding:20px 12px 14px; display:flex; flex-direction:column; gap:8px; }
+  .service h3{ font-size:1.15rem; }
+  .service p{ color:var(--text-dim); font-size:.95rem; }
+  .glass-work{ margin-top:22px; padding:22px 24px; display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; }
+  .glass-work h3{ font-family:var(--body); font-size:1rem; font-weight:800; color:var(--text); }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chips span{ font-size:.88rem; color:var(--text-dim); border:1px solid var(--line-strong); padding:7px 14px; border-radius:999px; background:var(--glass); }
+
+  /* ---------- spotlight ---------- */
+  .spotlight-wrap{ border-radius:var(--r-lg); overflow:hidden; position:relative;
+    background:radial-gradient(ellipse at 15% 10%, rgba(184,135,63,.20), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(232,200,119,.10), transparent 50%), var(--bg-2);
+    border:1px solid var(--line); padding:clamp(28px,5vw,64px); }
+  .spotlight-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(32px,5vw,72px); align-items:center; }
+  .spotlight-grid > *{ min-width:0; }
+  .spotlight h2{ font-size:clamp(1.8rem,3.6vw,2.8rem); max-width:15ch; }
+  .spotlight-lede{ color:var(--text-dim); margin:18px 0 26px; max-width:50ch; }
+  .feature-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .feature-item{ padding:18px; display:flex; flex-direction:column; gap:6px; border-radius:var(--r-sm); background:var(--glass); border:1px solid var(--line); }
+  .feature-item h4{ font-size:.98rem; display:flex; align-items:center; gap:10px; }
+  .feature-item h4 i{ width:8px; height:8px; border-radius:50%; background:var(--gold-2); box-shadow:0 0 10px var(--gold-2); flex:none; }
+  .feature-item p{ font-size:.9rem; color:var(--text-dim); }
+  .temp{ display:flex; gap:8px; margin-top:16px; }
+  .temp button{ flex:1; border-radius:999px; padding:10px 14px; font-weight:700; font-size:.88rem; border:1px solid var(--line-strong); background:var(--glass); color:var(--text-dim); }
+  .temp button[aria-pressed="true"]{ color:var(--ink-on-gold); background:var(--gold-2); border-color:var(--gold-2); }
+  .temp button[data-t="cold"][aria-pressed="true"]{ background:#dfe9f2; border-color:#dfe9f2; color:#0f1418; }
+  .spot-photo{ position:relative; border-radius:var(--arch); overflow:hidden; aspect-ratio:3/4; max-height:600px; width:100%; box-shadow:0 30px 80px -40px var(--glow); }
+  .spot-photo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:opacity .7s ease; }
+  .spot-photo .cold{ opacity:0; }
+  .spot-photo.is-cold .cold{ opacity:1; }
+  .spot-photo .tag{ position:absolute; left:50%; bottom:16px; transform:translateX(-50%); padding:8px 14px; border-radius:999px; background:rgba(12,12,13,.66); backdrop-filter:blur(8px); font-size:.82rem; font-weight:700; white-space:nowrap; border:1px solid rgba(255,255,255,.1); }
+
+
+  /* ---------- материалы ---------- */
+  .mat-grid{ display:grid; grid-template-columns:1.25fr .75fr; gap:18px; }
+  .mat-grid > *{ min-width:0; }
+  .mat-card{ padding:clamp(20px,3vw,32px); display:flex; flex-direction:column; gap:18px; }
+  .mat-card h3{ font-size:1.2rem; }
+  .mat-card > p{ color:var(--text-dim); font-size:.95rem; max-width:52ch; }
+  .swatches{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; }
+  .swatch{ display:flex; align-items:center; gap:12px; padding:10px; border-radius:var(--r-sm); background:var(--glass); border:1px solid var(--line); min-width:0; }
+  .swatch i{ width:46px; height:46px; flex:none; border-radius:50%; position:relative; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(255,255,255,.25), 0 6px 18px -8px rgba(0,0,0,.9); background:var(--sw); }
+  .swatch i::after{ content:""; position:absolute; inset:0; background:linear-gradient(125deg, rgba(255,255,255,.55), transparent 38%, transparent 62%, rgba(255,255,255,.12)); }
+  .swatch b{ font-size:.95rem; display:block; }
+  .swatch span{ font-size:.8rem; color:var(--text-mute); display:block; line-height:1.35; }
+  .side-cards{ display:grid; grid-template-rows:auto 1fr; gap:18px; }
+  .warranty{ margin-top:auto; display:flex; align-items:center; gap:18px; padding:18px 20px; border-radius:var(--r); border:1px solid rgba(212,175,106,.35); background:linear-gradient(120deg, rgba(212,175,106,.14), rgba(212,175,106,.03)); }
+  .warranty > b{ font-family:"Unbounded",sans-serif; font-size:clamp(1.4rem,2.4vw,1.9rem); color:var(--gold-2); white-space:nowrap; }
+  .warranty strong{ display:block; font-size:1rem; }
+  .warranty span{ display:block; font-size:.85rem; color:var(--text-mute); line-height:1.4; }
+  .swatch b{ overflow-wrap:break-word; }
+  .thick{ display:flex; align-items:flex-end; gap:16px; }
+  .thick div{ flex:1; display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .thick .bar{ width:100%; border-radius:6px; background:linear-gradient(90deg, #8f969c, #e9edf0 45%, #a7adb3); box-shadow:0 0 14px -4px rgba(232,200,119,.35); }
+  .thick b{ font-family:var(--display); font-weight:600; font-size:1.4rem; }
+  .thick b small{ font-size:.8rem; color:var(--text-dim); font-family:var(--body); margin-left:2px; }
+  .facet-vis{ display:flex; gap:12px; }
+  .facet-vis figure{ flex:1; margin:0; display:flex; flex-direction:column; align-items:center; gap:8px; padding:12px 6px; border-radius:var(--r-sm); background:var(--glass); border:1px solid var(--line); min-width:0; }
+  .facet-vis svg{ width:100%; height:64px; }
+  .facet-vis figcaption{ font-size:.82rem; color:var(--text-dim); text-align:center; }
+  .facet-range{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+  .facet-range b{ font-family:var(--display); font-weight:600; font-size:clamp(1.6rem,3vw,2.1rem); }
+  .facet-range span{ color:var(--text-dim); font-size:.92rem; }
+  @media (max-width:960px){ .mat-grid{ grid-template-columns:1fr; } .swatches{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:420px){ .swatches{ grid-template-columns:1fr 1fr; } .swatch{ flex-direction:column; text-align:center; } .warranty{ flex-direction:column; align-items:flex-start; gap:8px; } }
+
+  /* ---------- price ---------- */
+  .price-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:18px; align-items:stretch; }
+  .price-grid > *{ min-width:0; }
+  .calc{ padding:clamp(20px,3vw,32px); display:grid; grid-template-columns:1fr 180px; gap:24px; align-items:center; }
+  .calc-form{ display:flex; flex-direction:column; gap:18px; min-width:0; }
+  .calc-row{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+  .field{ display:flex; flex-direction:column; gap:7px; min-width:0; }
+  .field label{ font-size:.85rem; color:var(--text-dim); }
+  .field input, .field textarea, .field select{ width:100%; background:var(--bg-3); border:1px solid var(--line-strong); color:var(--text); padding:13px 16px; border-radius:var(--r-sm); font-family:inherit; font-size:1rem; transition:border-color .2s, box-shadow .2s; }
+  .field input:focus, .field textarea:focus, .field select:focus{ border-color:var(--gold-1); outline:none; box-shadow:0 0 0 4px var(--glow-soft); }
+  .field input[type=file]{ padding:10px 12px; }
+  .field input[type=file]::file-selector-button{ border:0; border-radius:999px; padding:8px 14px; margin-right:12px; background:var(--glass-2); color:var(--text); font-weight:700; font-family:inherit; cursor:pointer; }
+  .calc-out{ display:flex; flex-direction:column; gap:4px; }
+  .calc-out .area{ color:var(--text-dim); font-size:.92rem; font-variant-numeric:tabular-nums; }
+  .calc-out .sum{ font-family:var(--display); font-size:clamp(1.9rem,4vw,2.6rem); font-weight:600; font-variant-numeric:tabular-nums; }
+  .calc-out .hint{ font-size:.85rem; color:var(--text-mute); max-width:48ch; }
+  .preview{ height:220px; display:flex; align-items:center; justify-content:center; border-radius:var(--r); background:radial-gradient(closest-side, rgba(232,200,119,.08), transparent), var(--bg); border:1px dashed var(--line-strong); position:relative; }
+  .preview-mirror{ border-radius:10px; background:linear-gradient(145deg, #2a2a30, #121215 60%); box-shadow:0 0 0 2px var(--gold-3), 0 0 18px var(--gold-2), 0 0 44px -6px var(--glow); transition:width .3s ease, height .3s ease; position:relative; overflow:hidden; }
+  .preview-mirror:not(.lit){ box-shadow:0 0 0 2px rgba(234,231,221,.35), 0 10px 30px -10px rgba(0,0,0,.8); }
+  .preview-mirror::after{ content:""; position:absolute; inset:0; background:linear-gradient(115deg, rgba(255,255,255,.18), transparent 40%); }
+  .preview small{ position:absolute; bottom:8px; left:0; right:0; text-align:center; font-size:.75rem; color:var(--text-mute); font-variant-numeric:tabular-nums; }
+  .price-points{ padding:clamp(20px,3vw,32px); display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
+  .price-points dl{ margin:0; display:flex; flex-direction:column; }
+  .price-points dl div{ display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); }
+  .price-points dl div:last-child{ border-bottom:0; }
+  .price-points dt{ color:var(--text-dim); }
+  .price-points dd{ margin:0; font-weight:800; text-align:right; white-space:nowrap; }
+
+  /* ---------- process ---------- */
+  .process-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; position:relative; }
+  .process-step{ padding:28px 26px; display:flex; flex-direction:column; gap:10px; position:relative; min-width:0; }
+  .process-num{ width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--display); font-size:1.05rem; color:var(--ink-on-gold); background:linear-gradient(135deg, var(--gold-1), var(--gold-3)); box-shadow:0 0 0 6px rgba(232,200,119,.08), 0 0 26px -6px var(--glow); margin-bottom:8px; }
+  .process-step h3{ font-size:1.1rem; }
+  .process-step p{ color:var(--text-dim); font-size:.95rem; }
+  .process-step:not(:last-child)::after{ content:""; position:absolute; top:53px; right:-18px; width:18px; height:1px; background:var(--gold-1); }
+
+  /* ---------- shapes ---------- */
+  .shape-row{ display:grid; grid-template-columns:repeat(6,1fr); gap:14px; }
+  .shape-card{ padding:26px 10px 18px; text-align:center; border-radius:var(--r); background:var(--glass); border:1px solid var(--line); transition:border-color .25s, transform .25s, box-shadow .25s; }
+  .shape-card:hover{ border-color:rgba(232,200,119,.5); transform:translateY(-4px); box-shadow:0 18px 40px -24px var(--glow); }
+  .shape-card svg{ width:100%; height:84px; margin-bottom:12px; overflow:visible; }
+  .shape-card svg .g{ fill:url(#mirrorFill); stroke:var(--gold-2); stroke-width:1.8; filter:drop-shadow(0 0 5px rgba(232,200,119,.7)); }
+  .shape-card span{ font-size:.92rem; color:var(--text-dim); font-weight:600; }
+
+  /* ---------- faq ---------- */
+  .faq-grid{ display:grid; grid-template-columns:.8fr 1.2fr; gap:clamp(24px,5vw,64px); align-items:start; }
+  .faq-grid > *{ min-width:0; }
+  .faq-aside{ padding:28px; display:flex; flex-direction:column; gap:14px; position:sticky; top:110px; }
+  .faq-aside p{ color:var(--text-dim); }
+  .faq{ display:flex; flex-direction:column; gap:10px; }
+  .faq details{ border-radius:var(--r-sm); background:var(--glass); border:1px solid var(--line); transition:border-color .2s, background .2s; }
+  .faq details[open]{ border-color:rgba(232,200,119,.35); background:var(--glass-2); }
+  .faq summary{ list-style:none; cursor:pointer; padding:18px 56px 18px 20px; position:relative; font-weight:800; font-size:1.02rem; }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::after{ content:"+"; position:absolute; right:14px; top:50%; width:30px; height:30px; margin-top:-15px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--glass-2); color:var(--gold-2); font-size:1.2rem; transition:transform .25s; }
+  .faq details[open] summary::after{ transform:rotate(45deg); }
+  .faq details p{ color:var(--text-dim); padding:0 20px 20px; max-width:65ch; }
+
+  /* ---------- contact ---------- */
+  .contact-wrap{ padding:clamp(24px,4vw,56px); border-radius:var(--r-lg); position:relative; overflow:hidden; }
+  .contact-wrap::before{ content:""; position:absolute; width:420px; height:420px; right:-120px; top:-160px; border-radius:50%; background:radial-gradient(closest-side, rgba(232,200,119,.16), transparent); pointer-events:none; }
+  .contact-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(28px,5vw,64px); position:relative; }
+  .contact-grid > *{ min-width:0; }
+  .contact h2{ font-size:clamp(1.8rem,3.6vw,2.6rem); max-width:16ch; }
+  .contact-lede{ color:var(--text-dim); margin:14px 0 24px; max-width:44ch; }
+  form{ display:flex; flex-direction:column; gap:14px; }
+  .two{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .file-hint, .form-note{ font-size:.8rem; color:var(--text-mute); }
+  .form-success{ padding:14px 16px; border:1px solid var(--gold-1); color:var(--gold-2); border-radius:var(--r-sm); background:var(--glow-soft); }
+  .side{ display:flex; flex-direction:column; gap:18px; }
+  .messengers{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+  .messengers a{ display:flex; flex-direction:column; align-items:center; gap:8px; padding:16px 8px; border-radius:var(--r); background:var(--glass); border:1px solid var(--line-strong); font-weight:800; font-size:.88rem; text-align:center; transition:border-color .2s, transform .2s; }
+  .messengers a:hover, .messengers a:focus-visible{ border-color:var(--gold-2); transform:translateY(-2px); }
+  .messengers svg{ width:26px; height:26px; fill:var(--gold-2); }
+  .info{ padding:6px 20px; }
+  .info .row{ display:flex; justify-content:space-between; gap:16px; padding:14px 0; border-bottom:1px solid var(--line); }
+  .info .row:last-child{ border-bottom:0; }
+  .info dt{ color:var(--text-mute); }
+  .info dd{ margin:0; text-align:right; font-weight:700; }
+  .geo h3{ font-family:var(--body); font-size:1rem; font-weight:800; margin-bottom:10px; }
+
+  footer{ padding-block:48px calc(40px + env(safe-area-inset-bottom,0px)); }
+  .footer-row{ display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap; }
+  .footer-brand{ display:flex; align-items:center; gap:14px; }
+  .footer-brand img{ width:56px; height:56px; border-radius:50%; box-shadow:0 0 22px -4px var(--glow); }
+  .footer-brand span{ font-family:var(--display); font-size:.92rem; font-weight:600; }
+  footer nav{ display:flex; gap:6px; flex-wrap:wrap; }
+  footer nav a{ font-size:.88rem; color:var(--text-dim); padding:8px 12px; border-radius:999px; }
+  footer nav a:hover{ color:var(--text); background:var(--glass-2); }
+  .footer-meta{ font-size:.8rem; color:var(--text-mute); margin-top:24px; padding-top:20px; border-top:1px solid var(--line); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+
+
+  /* ---------- под ваш проект ---------- */
+  .custom-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .custom-card{ padding:clamp(20px,2.6vw,28px); display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .custom-card svg{ width:100%; height:130px; display:block; margin-bottom:6px; }
+  .custom-card h3{ font-size:1.15rem; }
+  .custom-card p{ color:var(--text-dim); font-size:.95rem; }
+  .custom-card ul{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px; }
+  .custom-card li{ font-size:.9rem; color:var(--text-dim); padding-left:18px; position:relative; }
+  .custom-card li::before{ content:""; position:absolute; left:0; top:.55em; width:8px; height:8px; border-radius:50%; background:linear-gradient(135deg,var(--gold-1),var(--gold-3)); }
+  .ic-m{ fill:url(#cgm); stroke:rgba(255,255,255,.35); stroke-width:1.2; }
+  .ic-cut{ fill:var(--bg); stroke:var(--gold-2); stroke-width:1.4; }
+  .ic-g{ fill:none; stroke:var(--gold-2); stroke-width:1.6; stroke-linecap:round; }
+  .ic-band{ fill:rgba(255,255,255,.22); }
+  .frames{ margin-top:18px; padding:clamp(20px,3vw,32px); display:grid; grid-template-columns:.8fr 2.2fr; gap:clamp(18px,3vw,36px); align-items:center; }
+  .frames h3{ font-size:1.3rem; margin-bottom:8px; }
+  .frames > div > p{ color:var(--text-dim); font-size:.95rem; }
+  .frame-list{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .frame-item{ border-radius:var(--r); border:1px solid var(--line); background:var(--glass); padding:18px; display:flex; flex-direction:column; gap:8px; min-width:0; }
+  .frame-item svg{ width:72px; height:88px; }
+  .frame-item b{ font-size:1rem; display:block; margin-bottom:4px; }
+  .frame-item span{ display:block; font-size:.85rem; color:var(--text-mute); line-height:1.45; }
+  .frame-go{ display:inline-block; margin-top:10px; color:var(--gold-2); font-weight:700; font-size:.9rem; text-decoration:none; border-bottom:1px solid rgba(232,200,119,.35); }
+  .frame-go:hover, .frame-go:focus-visible{ color:var(--gold-3, #f3dc9c); border-bottom-color:currentColor; }
+  .terms{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:18px; }
+  .term{ padding:20px 24px; display:flex; flex-direction:column; gap:4px; }
+  .term b{ font-family:var(--display); font-size:clamp(1.3rem,2.2vw,1.7rem); }
+  .term span{ color:var(--text-dim); font-size:.92rem; }
+  .led-dots{ display:flex; gap:8px; margin-top:10px; }
+  .led-dots i{ width:18px; height:18px; border-radius:50%; background:var(--c); box-shadow:0 0 12px 1px var(--c); }
+  .led-dots i.rgb{ background:conic-gradient(#ff4d6d,#ffd166,#06d6a0,#4cc9f0,#9b5de5,#ff4d6d); box-shadow:0 0 12px 1px rgba(155,93,229,.6); }
+  /* ---------- прайс ---------- */
+  .calc-row2{ display:grid; grid-template-columns:1fr; gap:12px; }
+  .calc-checks{ display:flex; flex-wrap:wrap; gap:8px; }
+  .calc-checks label{ display:inline-flex; align-items:center; gap:8px; font-size:.88rem; color:var(--text-dim); border:1px solid var(--line-strong); background:var(--glass); padding:8px 14px; border-radius:999px; cursor:pointer; user-select:none; }
+  .calc-checks input{ accent-color:var(--gold-2); width:16px; height:16px; margin:0; }
+  .calc-checks label:has(input:checked){ color:var(--text); border-color:var(--gold-1); }
+  .price-list{ margin-top:18px; padding:clamp(20px,3vw,32px); }
+  .price-list h3{ font-size:1.2rem; margin-bottom:6px; }
+  .price-list > p{ color:var(--text-mute); font-size:.88rem; margin-bottom:18px; }
+  .pl-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px 28px; }
+  .pl-group h4{ font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-2); margin:0 0 6px; font-weight:700; }
+  .pl-group dl{ margin:0; }
+  .pl-group dl div{ display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px dashed var(--line); font-size:.9rem; }
+  .pl-group dt{ color:var(--text-dim); }
+  .pl-group dd{ margin:0; font-weight:700; white-space:nowrap; text-align:right; }
+  /* ---------- дизайнерам ---------- */
+  .designers{ padding:clamp(24px,4vw,48px); display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(20px,4vw,48px); align-items:center; position:relative; overflow:hidden; }
+  .designers::before{ content:""; position:absolute; right:-120px; top:-120px; width:380px; height:380px; border-radius:50%; background:radial-gradient(circle, var(--glow-soft), transparent 70%); pointer-events:none; }
+  .designers h2{ margin:12px 0 14px; }
+  .designers p{ color:var(--text-dim); max-width:56ch; }
+  .designers .hero-cta-row{ margin-top:22px; }
+  .d-list{ display:grid; gap:12px; position:relative; }
+  .d-item{ display:flex; gap:14px; align-items:flex-start; padding:14px 16px; border-radius:var(--r); background:var(--glass); border:1px solid var(--line); }
+  .d-item i{ flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-weight:800; font-size:.85rem; color:var(--ink-on-gold); background:linear-gradient(135deg,var(--gold-1),var(--gold-2) 60%,var(--gold-3)); }
+  .d-item b{ display:block; font-size:.98rem; }
+  .d-item span{ font-size:.86rem; color:var(--text-mute); }
+  .inline-link{ color:var(--gold-2); text-decoration:underline; text-underline-offset:3px; }
+  .info dd a{ color:var(--gold-2); }
+  @media (max-width:960px){
+    .custom-grid{ grid-template-columns:1fr 1fr; }
+    .frames, .designers{ grid-template-columns:1fr; }
+    .pl-grid{ grid-template-columns:1fr 1fr; }
+  }
+  @media (max-width:640px){
+    .custom-grid, .frame-list, .terms, .pl-grid, .calc-row2{ grid-template-columns:1fr; }
+    .frame-item{ flex-direction:row; align-items:center; gap:14px; }
+    .frame-item svg{ width:52px; height:64px; flex:none; }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1440px){ .phone-link{ display:none; } nav.primary-nav a{ padding:8px 10px; } }
+  @media (max-width:1100px){ nav.primary-nav a{ padding:8px 7px; font-size:.86rem; } }
+  @media (max-width:960px){
+    nav.primary-nav{ display:none; }
+    .hero-grid, .spotlight-grid, .price-grid, .contact-grid, .faq-grid{ grid-template-columns:1fr; }
+    .demo{ order:-1; }
+    .demo-stage{ width:min(320px, 78%); }
+    .facts{ grid-template-columns:1fr 1fr; }
+    .services{ grid-template-columns:1fr 1fr; }
+    .services .service:last-child{ grid-column:span 2; }
+    .services .service:last-child .ph{ aspect-ratio:16/8; }
+    .process-row{ grid-template-columns:1fr; }
+    .process-step:not(:last-child)::after{ display:none; }
+    .shape-row{ grid-template-columns:repeat(3,1fr); }
+    .faq-aside{ position:static; }
+  }
+  @media (max-width:600px){
+    .brand-word small{ display:none; }
+    .brand img{ width:44px; height:44px; }
+    .fact{ padding:18px 16px; } .fact b{ font-size:1.35rem; }
+    .header-bar{ height:62px; }
+    .chip-a{ left:-12px; } .chip-b{ right:-12px; }
+    .float-chip{ padding:9px 12px; } .float-chip b{ font-size:.92rem; }
+    .services{ grid-template-columns:1fr; }
+    .services .service:last-child{ grid-column:auto; }
+    .services .service:last-child .ph{ aspect-ratio:4/3.4; }
+    .feature-grid, .two{ grid-template-columns:1fr; }
+    .calc{ grid-template-columns:1fr; }
+    .preview{ height:180px; order:-1; }
+    .calc-row{ grid-template-columns:1fr 1fr; }
+    .calc-row .field:last-child{ grid-column:span 2; }
+    .shape-row{ grid-template-columns:repeat(2,1fr); }
+    .gallery{ columns:2 150px; column-gap:10px; }
+    .work{ margin-bottom:10px; border-radius:var(--r-sm); }
+    .work figcaption{ left:6px; right:6px; bottom:6px; padding:8px 10px; font-size:.78rem; border-radius:10px; }
+    .work figcaption small{ display:none; }
+    .filters{ border-radius:var(--r); }
+    .lb-prev, .lb-next{ top:auto; bottom:calc(16px + env(safe-area-inset-bottom,0px)); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *, *::before{ animation:none !important; transition:none !important; }
+  }
+
+  /* ================= ОБЪЁМ: выпуклые кнопки, карточки с бликом, вдавленные поля ================= */
+  :root{
+    --lift: 0 1px 0 rgba(255,255,255,.07) inset, 0 -1px 0 rgba(0,0,0,.6) inset, 0 2px 3px rgba(0,0,0,.45), 0 14px 28px -10px rgba(0,0,0,.85), 0 30px 60px -30px rgba(0,0,0,.9);
+    --lift-hi: 0 1px 0 rgba(255,255,255,.1) inset, 0 -1px 0 rgba(0,0,0,.6) inset, 0 4px 6px rgba(0,0,0,.45), 0 22px 40px -12px rgba(0,0,0,.9), 0 0 0 1px rgba(232,200,119,.12);
+    --sunk: inset 0 2px 5px rgba(0,0,0,.75), inset 0 -1px 0 rgba(255,255,255,.05), 0 1px 0 rgba(255,255,255,.04);
+  }
+  /* карточки: свет сверху, тень снизу */
+  .panel{
+    background:
+      linear-gradient(180deg, #1b1b1f 0%, #121215 55%, #0e0e10 100%) padding-box,
+      linear-gradient(160deg, rgba(246,227,171,.6), rgba(255,255,255,.08) 30%, rgba(0,0,0,.4) 70%, rgba(184,135,63,.45)) border-box;
+    box-shadow:var(--lift);
+  }
+  .glass{
+    background:linear-gradient(180deg, rgba(255,250,240,.075), rgba(255,250,240,.02) 60%, rgba(0,0,0,.12));
+    border-color:rgba(234,231,221,.12); border-top-color:rgba(255,255,255,.2); border-bottom-color:rgba(0,0,0,.5);
+    box-shadow:var(--lift);
+  }
+  .panel, .glass, .shape-card, .swatch, .frame-item, .d-item, .messengers a, .work{ transition:transform .25s ease, box-shadow .25s ease, border-color .25s; }
+  @media (hover:hover){
+    .service:hover, .custom-card:hover, .process-step:hover, .fact:hover, .term:hover, .frame-item:hover, .d-item:hover, .swatch:hover, .shape-card:hover, .messengers a:hover{ transform:translateY(-4px); box-shadow:var(--lift-hi); }
+  }
+  /* выпуклые кнопки */
+  .btn{ position:relative; isolation:isolate; }
+  .btn-gold{
+    background:linear-gradient(180deg, #fbefc4 0%, var(--gold-3) 12%, var(--gold-2) 50%, var(--gold-1) 100%);
+    border:1px solid #9a6f2f; border-top-color:#fff3cf;
+    box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 -3px 0 rgba(120,82,28,.55) inset, 0 4px 0 #6e4d1d, 0 6px 10px rgba(0,0,0,.5), 0 16px 34px -10px var(--glow);
+    text-shadow:0 1px 0 rgba(255,255,255,.45);
+  }
+  .btn-gold::after{ content:""; position:absolute; left:10%; right:10%; top:2px; height:42%; border-radius:999px; background:linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,0)); pointer-events:none; z-index:-1; }
+  .btn-gold:hover, .btn-gold:focus-visible{ transform:translateY(-2px); box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 -3px 0 rgba(120,82,28,.55) inset, 0 6px 0 #6e4d1d, 0 10px 16px rgba(0,0,0,.5), 0 22px 44px -10px var(--glow); }
+  .btn-gold:active{ transform:translateY(3px); box-shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 -1px 0 rgba(120,82,28,.5) inset, 0 1px 0 #6e4d1d, 0 2px 6px rgba(0,0,0,.5); }
+  .btn-ghost{
+    background:linear-gradient(180deg, #2a2a30, #18181b 60%, #121214);
+    border:1px solid rgba(0,0,0,.7); border-top-color:rgba(255,255,255,.22);
+    box-shadow:0 1px 0 rgba(255,255,255,.08) inset, 0 4px 0 #050506, 0 6px 12px rgba(0,0,0,.55);
+  }
+  .btn-ghost:hover, .btn-ghost:focus-visible{ transform:translateY(-2px); border-top-color:rgba(232,200,119,.6); box-shadow:0 1px 0 rgba(255,255,255,.1) inset, 0 6px 0 #050506, 0 10px 18px rgba(0,0,0,.55); }
+  .btn-ghost:active{ transform:translateY(3px); box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 1px 0 #050506, 0 2px 4px rgba(0,0,0,.5); }
+  /* переключатели-таблетки */
+  .filters, .calc-checks label, .temp button, .light-switch{ box-shadow:var(--lift); }
+  .filters{ background:linear-gradient(180deg, #0c0c0e, #151518); box-shadow:var(--sunk); }
+  .filters button[aria-pressed="true"], .temp button[aria-pressed="true"]{ background:linear-gradient(180deg, var(--gold-3), var(--gold-2) 50%, var(--gold-1)); box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 3px 0 #6e4d1d, 0 6px 12px rgba(0,0,0,.5); }
+  .temp button[data-t="cold"][aria-pressed="true"]{ background:linear-gradient(180deg, #ffffff, #dfe9f2 50%, #b9cad8); box-shadow:0 1px 0 #fff inset, 0 3px 0 #6f8496, 0 6px 12px rgba(0,0,0,.5); }
+  .temp button, .calc-checks label{ background:linear-gradient(180deg, #26262b, #161619); border-top-color:rgba(255,255,255,.18); }
+  .calc-checks label:has(input:checked){ background:linear-gradient(180deg, #3a3122, #1e1a13); box-shadow:var(--sunk); }
+  .light-switch{ background:linear-gradient(180deg, #2a2a30, #151518); border-top-color:rgba(255,255,255,.2); }
+  .switch-track{ box-shadow:var(--sunk); background:#0b0b0d; }
+  .switch-thumb{ background:linear-gradient(180deg, #f2f2f2, #9a9a9f); box-shadow:0 2px 4px rgba(0,0,0,.6), 0 1px 0 #fff inset; }
+  /* вдавленные поля ввода */
+  .field input, .field textarea, .field select{ background:linear-gradient(180deg, #0a0a0c, #141417); box-shadow:var(--sunk); border-color:rgba(0,0,0,.6); border-bottom-color:rgba(255,255,255,.1); }
+  /* номера шагов и иконки — как металлические кнопки */
+  .process-num, .d-item i{ background:radial-gradient(circle at 35% 28%, #fff6d6 0%, var(--gold-3) 18%, var(--gold-2) 50%, var(--gold-1) 100%); box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 -3px 6px rgba(110,77,29,.6) inset, 0 6px 14px rgba(0,0,0,.6); text-shadow:0 1px 0 rgba(255,255,255,.5); }
+  .swatch i{ box-shadow:inset 0 0 0 1px rgba(255,255,255,.3), inset 0 -6px 10px rgba(0,0,0,.35), 0 8px 16px -6px rgba(0,0,0,.95); }
+  .float-chip{ background:linear-gradient(180deg, rgba(40,40,46,.92), rgba(16,16,18,.92)); border-top-color:rgba(255,255,255,.25); box-shadow:var(--lift); }
+  .header-bar{ background:linear-gradient(180deg, rgba(38,38,42,.85), rgba(14,14,16,.85)); border-top-color:rgba(255,255,255,.2); box-shadow:0 1px 0 rgba(255,255,255,.06) inset, 0 16px 40px -14px rgba(0,0,0,.9); }
+  .work{ box-shadow:0 10px 26px -10px rgba(0,0,0,.9); }
+  .chips span{ background:linear-gradient(180deg, #232327, #141417); border-top-color:rgba(255,255,255,.18); box-shadow:0 3px 0 #050506, 0 4px 8px rgba(0,0,0,.45); }
+  .warranty{ box-shadow:0 1px 0 rgba(255,240,200,.15) inset, 0 12px 26px -12px rgba(0,0,0,.9); }
+  .preview{ box-shadow:var(--sunk); }
+  @media (prefers-reduced-motion: reduce){ .btn, .panel, .glass, .shape-card, .swatch, .frame-item, .d-item{ transition:none; } }
+  .field select{ color-scheme:dark; background-color:#121215; color:#f2efe6; }
+  .field select option, .field select optgroup{ background-color:#141417; color:#f2efe6; }
+  .field select option:checked{ background-color:#3a3122; color:#fff; }
+  /* ================= УСЛОЖНЕНИЕ: номера разделов, 3D-наклон, блики, появление ================= */
+  main#top{ counter-reset:sec; }
+  .section-head{ counter-increment:sec; position:relative; }
+  .section-head > div{ position:relative; isolation:isolate; }
+  .section-head > div::before{
+    content:counter(sec, decimal-leading-zero); position:absolute; left:-.06em; bottom:-.18em; z-index:-1;
+    font-family:var(--display); font-weight:700; font-size:clamp(5rem,13vw,10rem); line-height:1; letter-spacing:-.04em;
+    color:transparent; -webkit-text-stroke:1px rgba(232,200,119,.3);
+    background:linear-gradient(180deg, rgba(232,200,119,.16), transparent 75%); -webkit-background-clip:text; background-clip:text;
+    pointer-events:none;
+  }
+  .section-head::after{ content:""; position:absolute; left:0; right:0; bottom:calc(-1 * clamp(14px,2.5vw,24px)); height:1px;
+    background:linear-gradient(90deg, rgba(232,200,119,.55), rgba(232,200,119,.12) 40%, transparent 80%); }
+  /* 3D-наклон и блик за курсором */
+  .tilt{ transform-style:preserve-3d; will-change:transform; }
+  .tilt.is-tilting{ transition:transform .08s linear, box-shadow .25s ease !important; }
+  .tilt::before{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:3; opacity:0; transition:opacity .3s;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,240,205,.14), rgba(232,200,119,.05) 35%, transparent 60%); }
+  .tilt.is-tilting::before{ opacity:1; }
+  .service, .custom-card, .process-step, .fact, .term, .frame-item, .d-item, .shape-card, .swatch, .messengers a, .mat-card{ position:relative; }
+  /* золотой блик пробегает по кнопкам */
+  .btn-gold{ overflow:hidden; }
+  .btn-gold::before{ content:""; position:absolute; top:-20%; bottom:-20%; width:38%; left:-60%; z-index:1; pointer-events:none;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.65), transparent); transform:skewX(-18deg);
+    animation:sheen 5.5s ease-in-out infinite; }
+  .btn-gold > *{ position:relative; z-index:2; }
+  @keyframes sheen{ 0%, 62%{ left:-60%; } 82%, 100%{ left:130%; } }
+  /* мягкое свечение-подсветка за курсором на фоне секций */
+  .cursor-glow{ position:fixed; left:0; top:0; width:520px; height:520px; margin:-260px 0 0 -260px; border-radius:50%; pointer-events:none; z-index:0;
+    background:radial-gradient(closest-side, rgba(232,200,119,.07), transparent); transform:translate3d(-999px,-999px,0); transition:opacity .4s; }
+  /* появление при прокрутке */
+  .fx-on .rv{ opacity:0; transform:translateY(28px) scale(.985); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay:var(--d,0s); }
+  .fx-on .rv.in{ opacity:1; transform:none; }
+  /* зеркальный отблеск на фото работ */
+  .work::after{ content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,.16) 45%, transparent 60%); transform:translateX(-100%); transition:transform .9s ease; }
+  @media (hover:hover){ .work:hover::after{ transform:translateX(100%); } }
+  @media (prefers-reduced-motion: reduce){
+    .btn-gold::before{ animation:none; display:none; }
+    .fx-on .rv{ opacity:1; transform:none; transition:none; }
+    .cursor-glow{ display:none; }
+  }
+  .any-shape{ margin-top:18px; display:grid; grid-template-columns:minmax(220px,.75fr) 1.25fr; gap:clamp(20px,4vw,48px); align-items:center; padding:clamp(14px,2vw,20px); }
+  .as-photo{ border-radius:calc(var(--r) - 4px) calc(var(--r) - 4px) calc(var(--r) - 4px) calc(var(--r) - 4px); overflow:hidden; aspect-ratio:3/4; max-height:460px; box-shadow:0 18px 40px -18px rgba(0,0,0,.9); }
+  .as-photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .as-text{ display:flex; flex-direction:column; align-items:flex-start; gap:14px; padding:clamp(4px,2vw,20px); }
+  .as-text h3{ font-size:clamp(1.4rem,2.6vw,2rem); }
+  .as-text p{ color:var(--text-dim); max-width:48ch; }
+  @media (max-width:760px){ .any-shape{ grid-template-columns:1fr; } .as-photo{ max-height:none; aspect-ratio:4/5; width:100%; } .as-photo img{ object-position:50% 30%; } }
+  .glass-feats{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px; }
+  @media (max-width:960px){ .glass-feats{ grid-template-columns:1fr; } }
+  .gf{ display:flex; gap:14px; align-items:flex-start; padding:16px 18px; border-radius:var(--r); background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.15)); border:1px solid var(--line); border-top-color:rgba(255,255,255,.16); }
+  .gf i{ flex:none; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-style:normal; font-weight:800; color:var(--ink-on-gold); background:radial-gradient(circle at 35% 28%, #fff6d6, var(--gold-2) 55%, var(--gold-1)); box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 4px 10px rgba(0,0,0,.5); }
+  .gf b{ display:block; margin-bottom:3px; }
+  .gf span{ font-size:.9rem; color:var(--text-dim); }
+  @media (max-width:640px){ .glass-feats{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="mirrorFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34333a"/><stop offset="55%" stop-color="#16161a"/><stop offset="100%" stop-color="#0d0d0f"/></linearGradient>
+  </defs>
+</svg>
+
+<header>
+  <div class="container">
+    <div class="header-bar">
+      <a href="#top" class="brand">
+        <img src="logo-badge.png" alt="Миралл — мануфактура зеркал и стекла">
+        <span class="brand-word"><b>МИРАЛЛ</b><small>зеркала с подсветкой</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Основная навигация">
+        <a href="#works">Работы</a>
+        <a href="#services">Изделия</a>
+        <a href="#materials">Материалы</a>
+        <a href="#price">Цены</a>
+        <a href="#process">Как работаем</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <a href="#contact" class="phone-link">+7 (911) 000-00-00</a>
+        <a href="#price" class="btn btn-gold">Рассчитать</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="kicker">Мастерская зеркал · Калининград</span>
+          <div>
+            <h1 class="hero-title">Зеркало<br>становится <span class="gold-text">светом</span></h1>
+            <div class="hero-title-reflection" aria-hidden="true">становится светом</div>
+          </div>
+          <p class="lede">Делаем зеркала с подсветкой и без по вашему размеру: прямоугольные, круглые, арки, «камни», волны и полукруги. Подсветка любого оттенка: тёплая, нейтральная, холодная или цветная RGB.</p>
+          <div class="hero-cta-row">
+            <a href="#price" class="btn btn-gold">Рассчитать стоимость <span class="arr">→</span></a>
+            <a href="#works" class="btn btn-ghost">Смотреть работы</a>
+          </div>
+          <div class="hero-trust">
+            <div class="dots">
+              <img src="img/terra.jpg" alt="">
+              <img src="img/wave.jpg" alt="">
+              <img src="img/stone.jpg" alt="">
+            </div>
+            <span>Делаем зеркала с 2012 года</span>
+          </div>
+        </div>
+
+        <div class="demo" id="demo">
+          <div class="demo-stage">
+            <div class="demo-halo" aria-hidden="true"></div>
+            <div class="demo-frame">
+              <div class="demo-inner">
+                <img class="off" src="img/archoff.jpg" alt="Зеркало-капсула в ванной, подсветка выключена">
+                <img class="on" src="img/archon.jpg" alt="То же зеркало-капсула с включённой подсветкой">
+              </div>
+            </div>
+            <div class="float-chip chip-a"><b>от 4 700 ₽</b><span>за м² зеркала</span></div>
+            <div class="float-chip chip-b"><b>4–7 дней</b><span>на изготовление</span></div>
+          </div>
+          <button class="light-switch" id="lightSwitch" type="button" aria-pressed="false">
+            <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+            <span class="switch-label">Включить подсветку</span>
+          </button>
+          <p class="demo-note">Наша работа: зеркало-капсула в ванной.</p>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div class="fact panel"><b class="gold-text">2012</b><span>делаем зеркала в Калининграде</span></div>
+        <div class="fact panel"><b>от 1 дня</b><span>срочно, обычно 4–7 дней</span></div>
+        <div class="fact panel"><b>4 700 ₽</b><span>за м², цена от</span></div>
+        <div class="fact panel"><b>2 года</b><span>гарантия на зеркала</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Прямоугольник</span><span class="hl">Арка</span><span>Круг</span><span class="hl">«Камень»</span><span>Волна</span><span class="hl">Полукруг</span><span>Тёплый свет</span><span class="hl">RGB-подсветка</span><span>Бронза</span><span class="hl">Графит</span><span>Гравировка</span><span class="hl">Фацет до 25 мм</span><span>Рамы</span><span class="hl">Гарантия 2 года</span>
+      <span>Прямоугольник</span><span class="hl">Арка</span><span>Круг</span><span class="hl">«Камень»</span><span>Волна</span><span class="hl">Полукруг</span><span>Тёплый свет</span><span class="hl">RGB-подсветка</span><span>Бронза</span><span class="hl">Графит</span><span>Гравировка</span><span class="hl">Фацет до 25 мм</span><span>Рамы</span><span class="hl">Гарантия 2 года</span>
+    </div>
+  </div>
+
+  <section id="works">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker">Портфолио</span><h2>Наши работы</h2></div>
+        <p>Зеркала и стекло, которые мы сделали и установили у клиентов. Нажмите на фото, чтобы открыть крупно.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Фильтр работ">
+        <button type="button" data-f="all" aria-pressed="true">Все</button>
+        <button type="button" data-f="light" aria-pressed="false">С подсветкой</button>
+        <button type="button" data-f="bath" aria-pressed="false">Ванная</button>
+        <button type="button" data-f="hall" aria-pressed="false">Прихожая</button>
+        <button type="button" data-f="plain" aria-pressed="false">Без подсветки</button>
+        <button type="button" data-f="apron" aria-pressed="false">Кухонный фартук</button>
+        <button type="button" data-f="shower" aria-pressed="false">Душевые</button>
+        <button type="button" data-f="partition" aria-pressed="false">Перегородки</button>
+        <button type="button" data-f="panels" aria-pressed="false">Стеновые панели</button>
+        <button type="button" data-f="paint" aria-pressed="false">Покраска стекла</button>
+        <button type="button" data-f="rail" aria-pressed="false">Перила из стекла</button>
+        <button type="button" data-f="showcase" aria-pressed="false">Витрины</button>
+        <button type="button" data-f="alu" aria-pressed="false">Алюминиевые рамы</button>
+        <button type="button" data-f="composite" aria-pressed="false">Рамы из композита</button>
+        <button type="button" data-f="pseudo" aria-pressed="false">Псевдорамы</button>
+      </div>
+      <div class="gallery" id="gallery">
+        <button class="work" type="button" data-cat="light bath"><figure><img src="img/cat.jpg" alt="" loading="lazy" width="574" height="861"><figcaption>Зеркало-«кошка» с подсветкой<small>Ванная · любая форма</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="shower bath light"><figure><img src="img/shower-chrome.jpg" alt="" loading="lazy" width="720" height="1280"><figcaption>Душевая Crystal Vision 8 мм и зеркало с парящей подсветкой<small>Хромированная фурнитура · нейтральный белый свет · сенсор на касание</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="shower bath"><figure><img src="img/shower-brushgold.jpg" alt="" loading="lazy" width="720" height="1280"><figcaption>Раздвижная душевая, Crystal Vision 8 мм<small>Душевые · фурнитура «золото браш»</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="partition shower bath"><figure><img src="img/partition-graphite.jpg" alt="" loading="lazy" width="554" height="1200"><figcaption>Перегородка в ванную из графитового стекла 8 мм<small>Перегородки · закалённое стекло, фурнитура матовое золото</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="apron light"><figure><img src="img/fartuk-forest-night.jpg" alt="" loading="lazy" width="675" height="1200"><figcaption>Фартук с лесом и подсветкой<small>Кухонный фартук · печать на стекле</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="rail"><figure><img src="img/rail-stairs.jpg" alt="" loading="lazy" width="720" height="1280"><figcaption>Лестничное ограждение из стекла 8 мм<small>Перила из стекла · закалённое просветлённое, крепление на точки</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="rail"><figure><img src="img/rail-gallery.jpg" alt="" loading="lazy" width="720" height="1280"><figcaption>Стеклянное ограждение второго света<small>Перила из стекла · точечные крепления, чёрный матовый</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="light bath"><figure><img src="img/sinks.jpg" alt="" loading="lazy" width="1200" height="900"><figcaption>Прямоугольное с подсветкой над двумя раковинами<small>Ванная · мрамор</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="light hall"><figure><img src="img/wave.jpg" alt="" loading="lazy" width="768" height="1024"><figcaption>Ростовое зеркало «волна»<small>Прихожая · холодный свет</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="light"><figure><img src="img/terra.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Полукруг у туалетного столика<small>Тёплый свет на терракотовой стене</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="light bath"><figure><img src="img/stone.jpg" alt="" loading="lazy" width="768" height="1024"><figcaption>Зеркало-«камень» с подсветкой<small>Ванная · мрамор</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="light hall"><figure><img src="img/halfmoon.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Полукруг с подсветкой<small>Прихожая</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="light bath"><figure><img src="img/diamond.jpg" alt="" loading="lazy" width="1200" height="900"><figcaption>Широкое зеркало над двойной раковиной<small>Ванная · подсветка по контуру</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="light bath"><figure><img src="img/stonegrey.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Вертикальный «камень»<small>Ванная · серая плитка</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="light"><figure><img src="img/vanity.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Высокое зеркало над туалетным столиком<small>Подсветка по контуру</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="light bath"><figure><img src="img/archon.jpg" alt="" loading="lazy" width="675" height="1200"><figcaption>Зеркало-капсула над тумбой<small>Ванная · дерево и плитка</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="plain"><figure><img src="img/slats.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Зеркальные вставки между рейками<small>Стена в интерьере</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="plain hall"><figure><img src="img/hall.jpg" alt="" loading="lazy" width="563" height="1000"><figcaption>Ростовое зеркало<small>Прихожая · без подсветки</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="shower"><figure><img src="img/shower-gold.jpg" alt="" loading="lazy" width="675" height="1200"><figcaption>Душевое ограждение с золотой фурнитурой<small>Душевые · стекло на подиуме</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="plain"><figure><img src="img/glasses.jpg" alt="" loading="lazy" width="1200" height="900"><figcaption>Зеркало-очки для заведения<small>Арт-решение · фигурное зеркало в белой раме</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="apron"><figure><img src="img/fartuk-mirror.jpg" alt="" loading="lazy" width="1200" height="900"><figcaption>Зеркальный фартук с гравировкой<small>Кухонный фартук · закалённая основа</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="apron"><figure><img src="img/fartuk-mirror2.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Зеркальный фартук: узор ромбами<small>Кухонный фартук · гравировка</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="apron"><figure><img src="img/fartuk-marble-gold.jpg" alt="" loading="lazy" width="640" height="360"><figcaption>Фартук «мрамор с золотом»<small>Кухонный фартук · печать</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="apron"><figure><img src="img/fartuk-marble.jpg" alt="" loading="lazy" width="640" height="382"><figcaption>Фартук под светлый мрамор<small>Кухонный фартук · печать</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="apron"><figure><img src="img/fartuk-olive.jpg" alt="" loading="lazy" width="1200" height="675"><figcaption>Стеклянный фартук с оливками<small>Кухонный фартук · печать</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="shower"><figure><img src="img/shower-black.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Душевая перегородка в чёрном профиле<small>Душевые · чёрный профиль</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="apron"><figure><img src="img/fartuk-city.jpg" alt="" loading="lazy" width="1200" height="900"><figcaption>Фартук с графикой старого города<small>Кухонный фартук · печать</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="shower partition"><figure><img src="img/shower-loft.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Перегородка в стиле лофт<small>Душевые · чёрная раскладка</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="apron"><figure><img src="img/fartuk-brick.jpg" alt="" loading="lazy" width="1200" height="900"><figcaption>Фартук под белый кирпич<small>Кухонный фартук</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="partition"><figure><img src="img/partition-frost.jpg" alt="" loading="lazy" width="1200" height="900"><figcaption>Раздвижные матовые перегородки<small>Перегородки · зонирование</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="paint"><figure><img src="img/table-wide.jpg" alt="" loading="lazy" width="1200" height="675"><figcaption>Стол с окрашенным стеклом<small>Покраска стекла · столешница</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="apron"><figure><img src="img/fartuk-fuji.jpg" alt="" loading="lazy" width="1200" height="675"><figcaption>Фартук с видом на Фудзи<small>Кухонный фартук · печать на стекле</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="paint"><figure><img src="img/table-tall.jpg" alt="" loading="lazy" width="675" height="1200"><figcaption>Столешница из окрашенного стекла<small>Покраска стекла · закруглённые углы</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="partition shower bath"><figure><img src="img/partition-graphite2.jpg" alt="" loading="lazy" width="554" height="1200"><figcaption>Графитовая перегородка, вид сбоку<small>Перегородки · порошковая покраска «матовое золото»</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="apron"><figure><img src="img/fartuk-forest.jpg" alt="" loading="lazy" width="1200" height="675"><figcaption>Фартук «лес» в монохроме<small>Кухонный фартук · печать на стекле</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="showcase"><figure><img src="img/vitrina-shop.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Стеклянная витрина для магазина<small>Витрина · стеклянные полки и дверцы</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="showcase"><figure><img src="img/vitrina-niche.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Стеклянные дверцы для ниши с полками<small>Витрина · тёмное стекло</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="panels"><figure><img src="img/panno-bronze.jpg" alt="" loading="lazy" width="582" height="917"><figcaption>Панно из бронзового зеркала<small>Фацет 10 мм по периметру каждого элемента</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="panels"><figure><img src="img/panno-geo.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Зеркальное панно 2,2 × 2 м<small>Геометрический узор и фацет</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="panels"><figure><img src="img/panno-geo2.jpg" alt="" loading="lazy" width="1200" height="900"><figcaption>Зеркальное панно в классическом интерьере<small>Панно · фацет</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="shower"><figure><img src="img/shower-mattgold.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Распашное душевое ограждение<small>Закалённое стекло 8 мм · фурнитура матовое золото</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="shower"><figure><img src="img/shower-marble.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Распашная душевая, открывание наружу<small>Закалённое стекло 8 мм · фурнитура хром</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="shower"><figure><img src="img/shower-matteblack.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Душевое ограждение с чёрной фурнитурой<small>Закалённое стекло 8 мм · фурнитура чёрная матовая</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="light alu"><figure><img src="img/blackframe-light.jpg" alt="" loading="lazy" width="801" height="1200"><figcaption>Зеркало с подсветкой в чёрной раме<small>Алюминиевая рама · свет нейтральный белый</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="plain alu"><figure><img src="img/blackframe.jpg" alt="" loading="lazy" width="818" height="1200"><figcaption>Зеркало в чёрной алюминиевой раме<small>Без подсветки · ванная</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="light"><figure><img src="img/panno-bronze-light.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Панно из бронзового зеркала с подсветкой<small>Подсветка по периметру · прихожая</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="plain pseudo"><figure><img src="img/pseudoframe-black.jpg" alt="" loading="lazy" width="675" height="1200"><figcaption>Зеркало 4 мм в чёрной псевдораме<small>Изготовление и монтаж · санузел</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="light pseudo"><figure><img src="img/arch-float.jpg" alt="" loading="lazy" width="720" height="938"><figcaption>Арка 4 мм с парящей подсветкой<small>Нейтральный белый свет · чёрная матовая псевдорама</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="bath pseudo"><figure><img src="img/arch-float2.jpg" alt="" loading="lazy" width="720" height="933"><figcaption>Арочные зеркала в ванной<small>Зеркало 4 мм · чёрная матовая псевдорама</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="light pseudo"><figure><img src="img/contour-hall.jpg" alt="" loading="lazy" width="458" height="1200"><figcaption>Зеркало 4 мм с подсветкой контражур<small>Нейтральный белый свет · чёрная матовая псевдорама</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="light pseudo"><figure><img src="img/float-sensor.jpg" alt="" loading="lazy" width="748" height="1200"><figcaption>Зеркало с парящей подсветкой и сенсором<small>Нейтральный белый свет · чёрная псевдорама · сенсор на касание</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="light composite"><figure><img src="img/composite-gold-light.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Круглое зеркало с подсветкой в золотой раме<small>Рама из композитного материала</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="plain composite"><figure><img src="img/composite-gold.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Круглое зеркало в золотой раме<small>Рама из композитного материала</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="plain composite"><figure><img src="img/composite-black.jpg" alt="" loading="lazy" width="900" height="1200"><figcaption>Круглое зеркало в чёрной раме<small>Рама из композитного материала</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+        <button class="work" type="button" data-cat="plain composite"><figure><img src="img/composite-arch.jpg" alt="" loading="lazy" width="960" height="1195"><figcaption>Арка в золотой раме для салона<small>Рама из композитного материала</small></figcaption></figure><span class="zoom" aria-hidden="true">⤢</span></button>
+      </div>
+      <div class="gallery-empty panel" id="galleryEmpty" hidden>
+        <b id="geTitle">Фото скоро добавим</b>
+        <p>Эти работы мы тоже делаем. Пришлите размеры и фото места — покажем примеры и рассчитаем стоимость.</p>
+        <a href="#contact" class="btn btn-gold">Рассчитать <span class="arr">→</span></a>
+      </div>
+      <div class="more-wrap" id="moreWrap"><button class="btn btn-gold" id="moreWorks" type="button">Ещё больше работ <span class="arr" aria-hidden="true">↓</span></button></div>
+      <p class="gallery-note" id="galleryNote">Показано 9 из 55 работ.</p>
+    </div>
+  </section>
+
+  <section id="services" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker">Что делаем</span><h2>Что мы изготавливаем</h2></div>
+        <p>Главное — зеркала. Делаем по размеру стены и под интерьер, а не по каталогу.</p>
+      </div>
+      <div class="services">
+        <article class="service panel">
+          <div class="ph"><img src="img/stonegrey.jpg" alt="Зеркало-камень с подсветкой в ванной" loading="lazy"></div>
+          <div class="tx"><h3>Зеркала с подсветкой</h3><p>Свет из-за зеркала или через матовую полосу. Тёплый, нейтральный, холодный или цветной RGB.</p></div>
+        </article>
+        <article class="service panel">
+          <div class="ph"><img src="img/hall.jpg" alt="Ростовое зеркало в прихожей" loading="lazy"></div>
+          <div class="tx"><h3>Зеркала на заказ</h3><p>Любой размер и форма: от небольшого зеркала над раковиной до ростового в прихожую.</p></div>
+        </article>
+        <article class="service panel">
+          <div class="ph"><img src="img/slats.jpg" alt="Зеркальные вставки между рейками" loading="lazy"></div>
+          <div class="tx"><h3>Зеркала в интерьере</h3><p>Зеркальные вставки, панели и составные панно, которые визуально расширяют комнату.</p></div>
+        </article>
+      </div>
+      <div class="glass-work glass">
+        <h3>Работаем и со стеклом</h3>
+        <div class="chips">
+          <span>Стеклянные перегородки</span><span>Скинали</span><span>Душевые ограждения</span><span>Полки и столешницы</span><span>Козырьки</span><span>Витражи и панно</span>
+        </div>
+        <div class="glass-feats">
+          <div class="gf"><i>✓</i><div><b>Стекло Crystal Vision 8 мм</b><span>Самое прозрачное и прочное закалённое стекло, почти без зелёного оттенка, выглядит как хрусталь.</span></div></div>
+          <div class="gf"><i>✓</i><div><b>Фурнитура хром</b><span>Блестящая, зеркальная, не тускнеет и выглядит дорого в любом интерьере.</span></div></div>
+          <div class="gf"><i>✓</i><div><b>Фурнитура «золото браш»</b><span>Brushed Gold — тёплое матовое золото без бликов. Идеально смотрится в современных и классических интерьерах.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spotlight" id="light" style="padding-top:0">
+    <div class="container">
+      <div class="spotlight-wrap">
+        <div class="spotlight-grid">
+          <div>
+            <span class="kicker">Подсветка</span>
+            <h2 style="margin-top:12px">Свет, который делает интерьер</h2>
+            <p class="spotlight-lede">Подсветка мягко светит из-за зеркала и обрисовывает его форму на стене. Утром удобно краситься и бриться, вечером зеркало работает как ночник.</p>
+            <div class="feature-grid">
+              <div class="feature-item"><h4><i></i>Любой оттенок</h4><p>Тёплый, нейтральный или холодный белый. Есть цветная RGB-подсветка.</p><div class="led-dots" aria-hidden="true"><i style="--c:#ffc77a"></i><i style="--c:#fff1d6"></i><i style="--c:#dcecff"></i><i class="rgb"></i></div></div>
+              <div class="feature-item"><h4><i></i>Любая форма</h4><p>Прямоугольник, круг, арка, «камень», волна, полукруг или ваш эскиз.</p></div>
+              <div class="feature-item"><h4><i></i>Под ваш размер</h4><p>Режем по замеру, поэтому зеркало встаёт ровно в нишу или над тумбой.</p></div>
+              <div class="feature-item"><h4><i></i>Контражур или фронтальная</h4><p>Контражур светит из-за зеркала на стену по периметру. Фронтальная подсветка — матовая полоса на самом зеркале, сделанная пескоструем: свет идёт прямо на вас, а не в стороны.</p></div>
+            </div>
+            <div class="temp" role="group" aria-label="Цвет подсветки на фото">
+              <button type="button" data-t="warm" aria-pressed="true">Тёплый свет</button>
+              <button type="button" data-t="cold" aria-pressed="false">Холодный свет</button>
+            </div>
+          </div>
+          <div class="spot-photo" id="spotPhoto">
+            <img class="warm" src="img/terra.jpg" alt="Зеркало-полукруг с тёплой подсветкой у туалетного столика" loading="lazy">
+            <img class="cold" src="img/wave.jpg" alt="Ростовое зеркало-волна с холодной подсветкой в прихожей" loading="lazy">
+            <span class="tag" id="spotTag">Тёплый свет · полукруг</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="materials" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker">Материалы</span><h2>Зеркало, толщина и кромка</h2></div>
+        <p>Подбираем цвет зеркала под интерьер и обрабатываем кромку фацетом. Гарантия на зеркала 2 года.</p>
+      </div>
+      <div class="mat-grid">
+        <div class="mat-card panel">
+          <h3>Виды зеркал</h3>
+          <p>Шесть видов зеркального полотна. Поможем выбрать под свет и отделку комнаты.</p>
+          <div class="swatches">
+            <div class="swatch"><i style="--sw:linear-gradient(140deg,#f2f4f6,#aeb5bb 55%,#dfe3e6)"></i><div><b>Серебро</b><span>классическое, без оттенка</span></div></div>
+            <div class="swatch"><i style="--sw:linear-gradient(140deg,#d7b48a,#8a6440 55%,#b98f62)"></i><div><b>Бронза</b><span>тёплый коричневый</span></div></div>
+            <div class="swatch"><i style="--sw:linear-gradient(140deg,#8c9196,#3a3d41 55%,#61666b)"></i><div><b>Графит</b><span>глубокий серый</span></div></div>
+            <div class="swatch"><i style="--sw:linear-gradient(140deg,#f6e3ab,#b8873f 55%,#e8c877)"></i><div><b>Золото</b><span>золотистый отблеск</span></div></div>
+            <div class="swatch"><i style="--sw:linear-gradient(140deg,#ffffff,#e4ecef 55%,#f6fafb)"></i><div><b>Просветлённое</b><span>чистый цвет без зелени</span></div></div>
+            <div class="swatch"><i style="--sw:radial-gradient(circle at 30% 35%,rgba(70,58,40,.75) 0 7%,transparent 18%),radial-gradient(circle at 70% 65%,rgba(60,50,35,.6) 0 9%,transparent 22%),radial-gradient(circle at 62% 22%,rgba(90,75,50,.5) 0 5%,transparent 14%),linear-gradient(140deg,#d9d3c4,#9b9381 55%,#c9c1ae)"></i><div><b>Состаренное</b><span>с патиной, винтаж</span></div></div>
+          </div>
+          <div class="warranty"><b>2 года</b><div><strong>Гарантия на зеркала</strong><span>Не распространяется на механические повреждения: сколы, трещины и царапины после установки.</span></div></div>
+        </div>
+        <div class="side-cards">
+          <div class="mat-card glass">
+            <h3>Толщина</h3>
+            <div class="thick" aria-label="Толщина зеркала 3, 4 и 5 мм">
+              <div><span class="bar" style="height:9px"></span><b>3<small>мм</small></b></div>
+              <div><span class="bar" style="height:12px"></span><b>4<small>мм</small></b></div>
+              <div><span class="bar" style="height:15px"></span><b>5<small>мм</small></b></div>
+            </div>
+          </div>
+          <div class="mat-card glass">
+            <h3>Фацет</h3>
+            <div class="facet-range"><b class="gold-text">5–25 мм</b><span>ширина скоса по краю</span></div>
+            <div class="facet-vis">
+              <figure><svg viewBox="0 0 100 64" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a42"/><stop offset="1" stop-color="#121215"/></linearGradient></defs><rect x="20" y="6" width="60" height="52" rx="2" fill="url(#fg)" stroke="#e8c877" stroke-width="1.4"/><rect x="28" y="14" width="44" height="36" fill="none" stroke="#e8c877" stroke-width="1" opacity=".7"/><path d="M20 6 L28 14 M80 6 L72 14 M20 58 L28 50 M80 58 L72 50" stroke="#e8c877" stroke-width="1" opacity=".7"/></svg><figcaption>Прямой</figcaption></figure>
+              <figure><svg viewBox="0 0 100 64" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a42"/><stop offset="1" stop-color="#121215"/></linearGradient></defs><path d="M30 6 H70 L82 18 V46 L70 58 H30 L18 46 V18 Z" fill="url(#fg)" stroke="#e8c877" stroke-width="1.4"/><path d="M34 13 H66 L75 22 V42 L66 51 H34 L25 42 V22 Z" fill="none" stroke="#e8c877" stroke-width="1" opacity=".7"/></svg><figcaption>Фигурный</figcaption></figure>
+              <figure><svg viewBox="0 0 100 64" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3a42"/><stop offset="1" stop-color="#121215"/></linearGradient></defs><circle cx="50" cy="32" r="27" fill="url(#fg)" stroke="#e8c877" stroke-width="1.4"/><circle cx="50" cy="32" r="19" fill="none" stroke="#e8c877" stroke-width="1" opacity=".7"/></svg><figcaption>Круговой</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="custom" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker">Под ваш проект</span><h2>Вырезы, гравировка и рамы</h2></div>
+        <p>Делаем зеркало под конкретное место: с вырезами, рисунком на стекле и рамой нужного цвета.</p>
+      </div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3d42"/><stop offset=".5" stop-color="#1c1d20"/><stop offset="1" stop-color="#2e3034"/></linearGradient></defs></svg>
+      <div class="custom-grid">
+        <article class="custom-card panel">
+          <svg viewBox="0 0 200 130" aria-hidden="true"><rect class="ic-m" x="40" y="8" width="120" height="114" rx="10"/><rect class="ic-cut" x="118" y="30" width="26" height="34" rx="5"/><circle class="ic-g" cx="131" cy="41" r="2.4"/><circle class="ic-g" cx="131" cy="53" r="2.4"/><path class="ic-cut" d="M70 122 V100 Q70 94 76 94 H124 Q130 94 130 100 V122 Z"/><circle class="ic-cut" cx="62" cy="30" r="6"/></svg>
+          <h3>Вырезы любой формы</h3>
+          <p>Под отверстия, розетки и подвесные тумбы. Любой вырез по вашему проекту.</p>
+          <ul><li>Отверстия диаметром 5–40 мм</li><li>Вырез под блок розеток</li><li>Внешний и внутренний вырез под тумбу</li></ul>
+        </article>
+        <article class="custom-card panel">
+          <svg viewBox="0 0 200 130" aria-hidden="true"><rect class="ic-m" x="40" y="8" width="120" height="114" rx="57"/><rect class="ic-band" x="40" y="8" width="120" height="114" rx="57" style="fill:none;stroke:rgba(255,255,255,.28);stroke-width:9" transform="translate(0 0)"/><path class="ic-g" d="M84 78 V54 L100 70 L116 54 V78"/></svg>
+          <h3>Гравировка и пескоструй</h3>
+          <p>Наносим любой текст или эмблему. Пескоструем делаем матовую полосу, через которую светит подсветка.</p>
+          <ul><li>Матовая гравировка</li><li>Полированная гравировка</li><li>Матовая полоса для фронтальной подсветки</li></ul>
+        </article>
+        <article class="custom-card panel">
+          <svg viewBox="0 0 200 130" aria-hidden="true"><g><path class="ic-m" d="M44 10 H96 V58 H44 Z"/><path class="ic-m" d="M104 10 H156 L156 40 L104 66 Z"/><path class="ic-m" d="M44 66 H96 L96 120 H44 Z"/><path class="ic-m" d="M104 74 L156 48 V120 H104 Z"/><path class="ic-g" d="M58 86 Q70 76 82 86 Q70 96 58 86 Z"/></g></svg>
+          <h3>Составные панно</h3>
+          <p>Собираем панно из кусочков зеркала или наносим на него гравировку.</p>
+          <ul><li>Из отдельных элементов</li><li>С гравированным рисунком</li><li>Любые оттенки зеркала</li></ul>
+        </article>
+      </div>
+
+      <div class="frames panel">
+        <div>
+          <h3>Три вида рам</h3>
+          <p>Цвет рамы выбираете вы. Подскажем, какая рама подойдёт к влажной ванной или к фигурной форме.</p>
+        </div>
+        <div class="frame-list">
+          <div class="frame-item">
+            <svg viewBox="0 0 72 88" aria-hidden="true"><rect x="4" y="4" width="64" height="80" rx="3" fill="url(#cgm)" stroke="#c9ccd1" stroke-width="5"/><rect x="1.5" y="1.5" width="69" height="85" rx="4" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1"/></svg>
+            <div><b>Алюминиевая</b><span>Тонкий строгий профиль. Базовые цвета.</span><a class="frame-go" href="#works" data-go="alu">Посмотреть работы →</a></div>
+          </div>
+          <div class="frame-item">
+            <svg viewBox="0 0 72 88" aria-hidden="true"><path d="M36 4 C56 4 68 18 68 38 V84 H4 V38 C4 18 16 4 36 4 Z" fill="url(#cgm)" stroke="#e8c877" stroke-width="5"/></svg>
+            <div><b>Из композита</b><span>Не боится воды, лёгкая и прочная. Гнётся по форме зеркала, цвет на выбор.</span><a class="frame-go" href="#works" data-go="composite">Посмотреть работы →</a></div>
+          </div>
+          <div class="frame-item">
+            <svg viewBox="0 0 72 88" aria-hidden="true"><rect x="5" y="5" width="62" height="78" rx="8" fill="url(#cgm)" stroke="#6b4a32" stroke-width="8"/></svg>
+            <div><b>Псевдорама</b><span>Край обклеен прочной виниловой плёнкой. Ширина и цвет на выбор.</span><a class="frame-go" href="#works" data-go="pseudo">Посмотреть работы →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker">Цены</span><h2>Сколько стоит</h2></div>
+        <p>Цена считается по площади зеркала, рама и фацет по периметру. Введите размер и выберите вариант, справа появится ваше зеркало в масштабе.</p>
+      </div>
+      <div class="price-grid">
+        <div class="calc panel" id="calc">
+          <div class="calc-form">
+            <div class="calc-row">
+              <div class="field"><label for="cw">Ширина, см</label><input id="cw" type="number" inputmode="numeric" min="10" max="400" value="60"></div>
+              <div class="field"><label for="ch">Высота, см</label><input id="ch" type="number" inputmode="numeric" min="10" max="400" value="120"></div>
+              <div class="field"><label for="cq">Количество</label><input id="cq" type="number" inputmode="numeric" min="1" max="50" value="1"></div>
+            </div>
+            <div class="calc-row2">
+              <div class="field"><label for="ct">Зеркало</label><select id="ct">
+                <option value="4700|7200|0">Серебро, без подсветки</option>
+                <option value="7500|9500|0">Бронза или графит, без подсветки</option>
+                <option value="14200|0|1">Подсветка контражур по 1 стороне</option>
+                <option value="15900|0|1">Подсветка контражур по 2 сторонам</option>
+                <option value="17600|0|1" selected>Парящее, контражур по контуру</option>
+                <option value="20100|0|1">Парящее, бронза или графит</option>
+                <option value="24100|0|1">Фронтальная подсветка</option>
+                <option value="27700|0|1">Фронтальная + контражур</option>
+              </select></div>
+              <div class="field"><label for="cf">Рама</label><select id="cf">
+                <option value="0">Без рамы</option>
+                <option value="1250">Псевдорама</option>
+                <option value="2500">Алюминиевая</option>
+                <option value="2900">Из композита</option>
+              </select></div>
+            </div>
+            <div class="calc-checks">
+              <label><input type="checkbox" id="cm" checked> Монтаж</label>
+              <label><input type="checkbox" id="cfc"> Фацет по краю</label>
+              <label><input type="checkbox" id="cs"> Не прямоугольное</label>
+            </div>
+            <div class="calc-out" aria-live="polite">
+              <span class="area" id="cArea">Площадь 0,72 м²</span>
+              <span class="sum gold-text" id="cSum">от 3 600 ₽</span>
+              <span class="hint" id="cHint">Ориентировочно по прайсу. Вырезы, сенсоры, подогрев и доставка считаются отдельно. Точную сумму назовём, когда уточним детали.</span>
+            </div>
+            <a href="#contact" class="btn btn-gold" id="calcCta" style="align-self:flex-start">Получить точный расчёт <span class="arr">→</span></a>
+          </div>
+          <div class="preview" aria-hidden="true">
+            <div class="preview-mirror" id="pm"></div>
+            <small id="pmLabel">60 × 120 см</small>
+          </div>
+        </div>
+        <div class="price-points glass">
+          <dl>
+            <div><dt>Зеркало серебро</dt><dd>от 4 700 ₽ за м²</dd></div>
+            <div><dt>Бронза, графит</dt><dd>от 7 500 ₽ за м²</dd></div>
+            <div><dt>С подсветкой</dt><dd>от 14 200 ₽ за м²</dd></div>
+            <div><dt>Фронтальная подсветка</dt><dd>от 22 560 ₽ за м²</dd></div>
+            <div><dt>Средний заказ с подсветкой</dt><dd>20–25 тыс. ₽</dd></div>
+            <div><dt>Срок изготовления</dt><dd>4–7 дней</dd></div>
+            <div><dt>Гарантия</dt><dd>2 года</dd></div>
+            <div><dt>Где работаем</dt><dd>Калининград и область</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="price-list glass">
+        <h3>Дополнительно</h3>
+        <p>Цены «от»: итог зависит от размера, формы и сложности монтажа.</p>
+        <div class="pl-grid">
+          <div class="pl-group"><h4>С монтажом</h4><dl>
+            <div><dt>Серебро</dt><dd>от 7 200 ₽ за м²</dd></div>
+            <div><dt>Бронза, графит</dt><dd>от 9 500 ₽ за м²</dd></div>
+            <div><dt>Монтаж зеркала с подсветкой</dt><dd>от 5 000 ₽</dd></div>
+          </dl></div>
+          <div class="pl-group"><h4>Рамы</h4><dl>
+            <div><dt>Псевдорама</dt><dd>1 250 ₽ за м.п.</dd></div>
+            <div><dt>Алюминиевая</dt><dd>от 2 500 ₽ за м.п.</dd></div>
+            <div><dt>Из композита</dt><dd>2 900 ₽ за м.п.</dd></div>
+          </dl></div>
+          <div class="pl-group"><h4>Кромка и гравировка</h4><dl>
+            <div><dt>Полировка кромки</dt><dd>250 ₽ за м.п.</dd></div>
+            <div><dt>Фацет</dt><dd>700 ₽ за м.п.</dd></div>
+            <div><dt>Гравировка</dt><dd>по расчёту</dd></div>
+          </dl></div>
+          <div class="pl-group"><h4>Вырезы</h4><dl>
+            <div><dt>Отверстие 5–40 мм</dt><dd>от 300 ₽</dd></div>
+            <div><dt>Под блок розеток</dt><dd>2 000 ₽</dd></div>
+            <div><dt>Под тумбу</dt><dd>от 2 200 ₽</dd></div>
+          </dl></div>
+          <div class="pl-group"><h4>Сенсоры и подогрев</h4><dl>
+            <div><dt>Датчик движения</dt><dd>3 000 ₽</dd></div>
+            <div><dt>Сенсор на касание</dt><dd>3 500 ₽</dd></div>
+            <div><dt>Подогрев от запотевания</dt><dd>от 3 000 ₽</dd></div>
+          </dl></div>
+          <div class="pl-group"><h4>Доставка</h4><dl>
+            <div><dt>По Калининграду</dt><dd>1 200 ₽</dd></div>
+            <div><dt>По области</dt><dd>1 200 ₽ + 50 ₽/км</dd></div>
+            <div><dt>Подъём</dt><dd>от 300 ₽</dd></div>
+          </dl></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker">Процесс</span><h2>Как строится работа</h2></div>
+        <p>Три шага от заявки до зеркала на стене.</p>
+      </div>
+      <div class="process-row">
+        <div class="process-step panel"><div class="process-num">1</div><h3>Размер и форма</h3><p>Пришлите фото места и примерный размер. Подберём форму и свет, назовём цену.</p></div>
+        <div class="process-step panel"><div class="process-num">2</div><h3>Изготовление</h3><p>Режем зеркало, обрабатываем кромку и собираем подсветку в своей мастерской.</p></div>
+        <div class="process-step panel"><div class="process-num">3</div><h3>Доставка и монтаж</h3><p>Привозим и вешаем зеркало, проверяем подсветку на месте.</p></div>
+      </div>
+      <div class="terms">
+        <div class="term glass"><b class="gold-text">от 1 дня</b><span>срочное изготовление, с доплатой</span></div>
+        <div class="term glass"><b>4–7 дней</b><span>в стандартном режиме</span></div>
+        <div class="term glass"><b>10–14 дней</b><span>изделия из закалённого стекла</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shapes" style="padding-top:0">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker">Формы</span><h2>Выберите форму</h2></div>
+        <p>Это самые популярные формы. Сделаем и любую другую по вашему эскизу, с подсветкой или без.</p>
+      </div>
+      <div class="shape-row">
+        <div class="shape-card"><svg viewBox="0 0 100 80" aria-hidden="true"><rect class="g" x="24" y="8" width="52" height="64" rx="4"/></svg><span>Прямоугольник</span></div>
+        <div class="shape-card"><svg viewBox="0 0 100 80" aria-hidden="true"><circle class="g" cx="50" cy="40" r="32"/></svg><span>Круг</span></div>
+        <div class="shape-card"><svg viewBox="0 0 100 80" aria-hidden="true"><path class="g" d="M31 74 V30 A19 19 0 0 1 69 30 V74 Z"/></svg><span>Арка</span></div>
+        <div class="shape-card"><svg viewBox="0 0 100 80" aria-hidden="true"><path class="g" d="M22 30 C20 14 40 6 58 10 C76 14 84 30 78 48 C72 66 52 76 36 70 C24 66 26 52 20 44 C16 38 23 36 22 30 Z"/></svg><span>«Камень»</span></div>
+        <div class="shape-card"><svg viewBox="0 0 100 80" aria-hidden="true"><path class="g" d="M40 5 C58 3 66 13 59 25 C52 37 70 44 62 58 C56 70 66 77 50 77 C32 77 41 64 36 52 C31 40 25 32 31 20 C34 11 30 7 40 5 Z"/></svg><span>Волна</span></div>
+        <div class="shape-card"><svg viewBox="0 0 100 80" aria-hidden="true"><path class="g" d="M64 6 A34 34 0 0 0 64 74 Z"/></svg><span>Полукруг</span></div>
+      </div>
+      <div class="any-shape panel">
+        <div class="as-photo"><img src="img/cat.jpg" alt="Зеркало в форме кошки с подсветкой в ванной" loading="lazy" width="574" height="861"></div>
+        <div class="as-text">
+          <span class="kicker">Любая форма</span>
+          <h3>Зеркало с подсветкой любой формы</h3>
+          <p>Кошка, облако, силуэт, логотип или ваш рисунок. Вырежем зеркало точно по эскизу и подсветим контур тёплым, нейтральным, холодным или RGB-светом.</p>
+          <div class="chips"><span>По эскизу</span><span>По фото</span><span>По чертежу дизайнера</span></div>
+          <a href="#contact" class="btn btn-gold">Прислать эскиз <span class="arr">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="designers" style="padding-top:0">
+    <div class="container">
+      <div class="designers panel">
+        <div>
+          <span class="kicker">Сотрудничество</span>
+          <h2>Дизайнерам и архитекторам</h2>
+          <p>Изготовим зеркала по вашему проекту: нестандартная форма, вырезы, гравировка, панно, рама и подсветка под концепцию интерьера. Рассчитаем по чертежу или эскизу и обсудим условия сотрудничества.</p>
+          <div class="hero-cta-row">
+            <a href="#contact" class="btn btn-gold">Обсудить проект <span class="arr">→</span></a>
+            <a href="https://vk.ru/zerkalo_39" target="_blank" rel="noopener" class="btn btn-ghost">Написать во ВКонтакте</a>
+          </div>
+        </div>
+        <div class="d-list">
+          <div class="d-item"><i>1</i><div><b>Работаем по чертежам</b><span>Конструктор рассчитает вырезы и отверстия по проекту</span></div></div>
+          <div class="d-item"><i>2</i><div><b>Любые цвет и свет</b><span>6 видов зеркал, 3 вида рам, белая и RGB-подсветка</span></div></div>
+          <div class="d-item"><i>3</i><div><b>Сроки под объект</b><span>Обычно 4–7 дней, срочно от 1 дня</span></div></div>
+          <div class="d-item"><i>4</i><div><b>Гарантия 2 года</b><span>Своя мастерская в Калининграде с 2012 года</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="container">
+      <div class="faq-grid">
+        <div class="faq-aside panel">
+          <span class="kicker">Вопросы</span>
+          <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Частые вопросы</h2>
+          <p>Не нашли ответ? Напишите нам <a class="inline-link" href="https://vk.ru/zerkalo_39" target="_blank" rel="noopener">во ВКонтакте</a> или оставьте заявку, ответим и подскажем по размеру и форме.</p>
+          <a href="#contact" class="btn btn-ghost" style="align-self:flex-start">Задать вопрос</a>
+        </div>
+        <div class="faq">
+          <details open><summary>Сколько стоит зеркало?</summary><p>Зеркало без подсветки от 4 700 ₽ за м², бронза и графит от 7 500 ₽ за м², с подсветкой от 14 200 ₽ за м². Рама, фацет, вырезы, монтаж и доставка считаются отдельно. Средний заказ зеркала с подсветкой у нас 20–25 тыс. ₽. Точную цену назовём, когда узнаем размер и форму.</p></details>
+          <details><summary>Как быстро сделаете?</summary><p>В стандартном режиме 4–7 дней. Срочно можем сделать от 1 дня, за срочность доплата. Изделия из закалённого стекла 10–14 дней.</p></details>
+          <details><summary>Можно сделать по моему эскизу?</summary><p>Да. Кроме прямоугольника, круга и арки делаем «камни», волны, полукруги и другие формы по рисунку или фото.</p></details>
+          <details><summary>Какой свет выбрать?</summary><p>Тёплый белый даёт уютный жёлтый оттенок и подходит для спальни, прихожей и туалетного столика. Холодный белый ближе к дневному свету, в нём удобнее краситься и бриться. Нейтральный белый посередине. Есть и цветная RGB-подсветка. Для макияжа и бритья удобна фронтальная подсветка: свет идёт через матовую полосу на зеркале прямо на лицо. Сравнить тёплый и холодный можно в блоке «Подсветка» выше.</p></details>
+          <details><summary>Какая гарантия?</summary><p>2 года на зеркала. Гарантия не распространяется на механические повреждения: сколы, трещины и царапины после установки.</p></details>
+          <details><summary>Какие бывают зеркала и какой толщины?</summary><p>Серебро, бронза, графит, золото, просветлённое и состаренное. Толщина 3, 4 или 5 мм. По краю можно сделать фацет шириной от 5 до 25 мм, в том числе фигурный и круговой.</p></details>
+          <details><summary>Чем хорош фартук из закалённого стекла?</summary><p>Закалённое стекло прочнее обычного и выдерживает нагрев у плиты и случайные удары. Это касается и зеркального фартука с гравировкой: какой бы узор ни был на фартуке, лицевая поверхность остаётся гладкой, её легко мыть.</p></details>
+          <details><summary>Можно сделать вырез под розетку или тумбу?</summary><p>Да. Делаем вырезы под розетки и подвесные тумбы, отверстия диаметром 5–40 мм и любой вырез по вашему проекту.</p></details>
+          <details><summary>Какие бывают рамы?</summary><p>Алюминиевая, из композитного материала и псевдорама. Композитная рама не боится воды, лёгкая и прочная, её можно гнуть по форме зеркала. Псевдорама — край, обклеенный прочной виниловой плёнкой. Цвет и ширину выбираете вы.</p></details>
+          <details><summary>Куда вы доставляете?</summary><p>По Калининграду, а также в Гурьевск, Светлогорск, Зеленоградск и Пионерский.</p></details>
+          <details><summary>Как заказать?</summary><p>Оставьте заявку внизу страницы или напишите нам во ВКонтакте. Приложите фото стены и примерный размер, так расчёт будет точнее.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" style="padding-top:0">
+    <div class="container">
+      <div class="contact-wrap panel">
+        <div class="contact-grid">
+          <div>
+            <span class="kicker">Заявка</span>
+            <h2 style="margin-top:12px">Рассчитаем ваше зеркало</h2>
+            <p class="contact-lede">Оставьте телефон и пару слов о зеркале. Перезвоним или напишем, уточним размер и назовём цену.</p>
+            <form id="leadForm" novalidate>
+              <div class="two">
+                <div class="field"><label for="name">Имя</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться"></div>
+                <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div>
+              </div>
+              <div class="field"><label for="what">Что нужно</label>
+                <select id="what" name="what">
+                  <option>Зеркало с подсветкой</option>
+                  <option>Зеркало без подсветки</option>
+                  <option>Зеркальные панели в интерьер</option>
+                  <option>Изделие из стекла</option>
+                </select>
+              </div>
+              <div class="field"><label for="comment">Размер и пожелания</label><textarea id="comment" name="comment" rows="3" placeholder="Например: арка 60×120 в ванную, тёплый свет"></textarea></div>
+              <div class="field"><label for="photo">Фото места или эскиз</label><input id="photo" name="photo" type="file" accept="image/*"><span class="file-hint">Необязательно, но так расчёт будет точнее</span></div>
+              <button type="submit" class="btn btn-gold" style="align-self:flex-start">Отправить заявку <span class="arr">→</span></button>
+              <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+              <p class="form-success" id="formSuccess" hidden>Спасибо! Заявка принята, скоро свяжемся с вами.</p>
+              <p class="form-note" id="formError" hidden>Укажите телефон, чтобы мы могли с вами связаться.</p>
+            </form>
+          </div>
+          <div class="side">
+            <div class="messengers">
+              <a href="https://vk.ru/zerkalo_39" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C3 4.1 4.1 3 5.5 3h13C19.9 3 21 4.1 21 5.5v13c0 1.4-1.1 2.5-2.5 2.5h-13C4.1 21 3 19.9 3 18.5v-13Zm4.2 3.3c.1 4.4 2.3 7 6.1 7h.2v-2.5c1.4.1 2.4 1.2 2.9 2.5h2c-.6-2-2-3.1-2.9-3.5.9-.5 2.1-1.8 2.4-3.5h-1.8c-.4 1.4-1.6 2.7-2.6 2.8V8.8h-1.8v4.9c-1.1-.3-2.6-1.7-2.6-4.9H7.2Z"/></svg>ВКонтакте</a>
+              <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.9 11.3c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.5c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6l3.2-15.2c.2-.9-.7-1.6-1.6-1.2ZM9.9 14.4l-.4 3.6-1.3-4 9.4-6.1-7.7 6.5Z"/></svg>Telegram</a>
+              <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15l-1.2 4 4.2-1.1A10 10 0 1 0 12 2Zm0 4.5a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Zm0 2.2a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z"/></svg>MAX</a>
+            </div>
+            <dl class="info glass">
+              <div class="row"><dt>Телефон</dt><dd>+7 (911) 000-00-00</dd></div>
+              <div class="row"><dt>Группа ВК</dt><dd><a href="https://vk.ru/zerkalo_39" target="_blank" rel="noopener">vk.ru/zerkalo_39</a></dd></div>
+              <div class="row"><dt>Город</dt><dd>Калининград</dd></div>
+              <div class="row"><dt>Режим работы</dt><dd>Уточняется</dd></div>
+            </dl>
+            <div class="geo">
+              <h3>Где работаем</h3>
+              <div class="chips"><span>Калининград</span><span>Гурьевск</span><span>Светлогорск</span><span>Зеленоградск</span><span>Пионерский</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-row">
+      <div class="footer-brand"><img src="logo-badge.png" alt="Миралл"><span>МИРАЛЛ — мануфактура зеркал и стекла</span></div>
+      <nav aria-label="Навигация в подвале">
+        <a href="#works">Работы</a><a href="#price">Цены</a><a href="#designers">Дизайнерам</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a><a href="https://vk.ru/zerkalo_39" target="_blank" rel="noopener">ВКонтакте</a>
+      </nav>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 Миралл. Зеркала с подсветкой в Калининграде с 2012 года.</span>
+      <span>Макет сайта, версия 7</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Фото работы">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Закрыть">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Предыдущее фото">‹</button>
+  <img id="lbImg" src="img/sinks.jpg" alt="">
+  <p id="lbCap"></p>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Следующее фото">›</button>
+</div>
+
+<script>
+(function(){
+  var demo = document.getElementById('demo');
+  var sw = document.getElementById('lightSwitch');
+  sw.addEventListener('click', function(){
+    var on = sw.getAttribute('aria-pressed') !== 'true';
+    sw.setAttribute('aria-pressed', String(on));
+    demo.classList.toggle('is-on', on);
+    sw.querySelector('.switch-label').textContent = on ? 'Выключить подсветку' : 'Включить подсветку';
+  });
+
+  // тёплый / холодный свет в блоке подсветки
+  var spot = document.getElementById('spotPhoto'), spotTag = document.getElementById('spotTag');
+  var tBtns = document.querySelectorAll('.temp button');
+  tBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var cold = b.getAttribute('data-t') === 'cold';
+      tBtns.forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      spot.classList.toggle('is-cold', cold);
+      spotTag.textContent = cold ? 'Холодный свет · волна' : 'Тёплый свет · полукруг';
+    });
+  });
+
+  // галерея: фильтры
+  var works = Array.prototype.slice.call(document.querySelectorAll('.work'));
+  var note = document.getElementById('galleryNote');
+  var filterBtns = document.querySelectorAll('.filters button');
+  function plural(n){ var m10=n%10, m100=n%100; if(m10===1&&m100!==11) return 'работа'; if(m10>=2&&m10<=4&&(m100<12||m100>14)) return 'работы'; return 'работ'; }
+  // галерея: сначала 9 работ, остальные по кнопке «Ещё больше работ»
+  var STEP = 9, curF = 'all', limit = STEP;
+  var moreWrap = document.getElementById('moreWrap'), moreBtn = document.getElementById('moreWorks');
+  function applyGallery(){
+    var match = works.filter(function(w){ return curF === 'all' || w.getAttribute('data-cat').split(' ').indexOf(curF) > -1; });
+    works.forEach(function(w){ w.hidden = true; });
+    match.forEach(function(w, i){ w.hidden = i >= limit; });
+    var total = match.length, shown = Math.min(limit, total);
+    note.textContent = !total ? '' : (shown < total ? 'Показано ' + shown + ' из ' + total + ' работ.' : 'Показано ' + total + ' ' + plural(total) + '.');
+    if(moreWrap) moreWrap.hidden = shown >= total;
+    return match;
+  }
+  filterBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      curF = b.getAttribute('data-f'); limit = STEP;
+      filterBtns.forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      var n = applyGallery().length;
+      var ge = document.getElementById('galleryEmpty');
+      if(ge){ ge.hidden = n > 0; document.getElementById('geTitle').textContent = b.textContent + ': фото скоро добавим'; }
+    });
+  });
+  if(moreBtn) moreBtn.addEventListener('click', function(){
+    var before = limit; limit += STEP;
+    var match = applyGallery();
+    if(match[before]){ var b = match[before]; b.focus({ preventScroll:true }); }
+  });
+  applyGallery();
+
+  // рамы: «Посмотреть работы» включает нужный фильтр галереи
+  document.querySelectorAll('.frame-go').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var b = document.querySelector('.filters button[data-f="' + a.getAttribute('data-go') + '"]');
+      if(!b) return;
+      e.preventDefault(); b.click();
+      (document.querySelector('.filters') || document.getElementById('works')).scrollIntoView({ behavior:'smooth', block:'start' });
+    });
+  });
+
+  // галерея: просмотр крупно
+  var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), cur = 0, lastFocus = null;
+  function visible(){ return works.filter(function(w){ return !w.hidden; }); }
+  function show(i){
+    var list = visible(); if(!list.length) return;
+    cur = (i + list.length) % list.length;
+    var w = list[cur], img = w.querySelector('img'), cap = w.querySelector('figcaption');
+    lbImg.src = img.getAttribute('src');
+    lbImg.alt = cap.firstChild.textContent;
+    lbCap.textContent = cap.firstChild.textContent + ' · ' + cap.querySelector('small').textContent;
+  }
+  works.forEach(function(w){
+    w.addEventListener('click', function(){ lastFocus = w; show(visible().indexOf(w)); lb.hidden = false; document.getElementById('lbClose').focus(); });
+  });
+  function close(){ lb.hidden = true; if(lastFocus) lastFocus.focus(); }
+  document.getElementById('lbClose').addEventListener('click', close);
+  document.getElementById('lbPrev').addEventListener('click', function(){ show(cur - 1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ show(cur + 1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+  document.addEventListener('keydown', function(e){
+    if(lb.hidden) return;
+    if(e.key === 'Escape') close();
+    if(e.key === 'ArrowLeft') show(cur - 1);
+    if(e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  // калькулятор по прайсу: площадь × цена за м², рама и фацет по периметру, монтаж
+  var cw = document.getElementById('cw'), ch = document.getElementById('ch'), cq = document.getElementById('cq');
+  var ct = document.getElementById('ct'), cf = document.getElementById('cf'), cm = document.getElementById('cm'), cfc = document.getElementById('cfc'), cs = document.getElementById('cs');
+  var pm = document.getElementById('pm'), pmLabel = document.getElementById('pmLabel');
+  var fmt = new Intl.NumberFormat('ru-RU');
+  function calc(){
+    var w = Math.max(0, parseFloat(cw.value) || 0), h = Math.max(0, parseFloat(ch.value) || 0), q = Math.max(1, Math.round(parseFloat(cq.value) || 1));
+    var a1 = w * h / 10000, per = 2 * (w + h) / 100, area = a1 * q;
+    var t = ct.value.split('|'), base = +t[0], withMount = +t[1], lit = t[2] === '1';
+    var one = 0;
+    if(cm.checked && !lit && withMount){ one = a1 * withMount; }
+    else { one = a1 * base; if(cm.checked) one += lit ? 5000 : 0; }
+    one += per * (+cf.value);
+    if(cfc.checked) one += per * 700;
+    if(cs.checked) one += 1500;
+    var total = one * q;
+    pm.classList.toggle('lit', lit);
+    document.getElementById('cArea').textContent = 'Площадь ' + area.toLocaleString('ru-RU', {maximumFractionDigits:2}) + ' м²' + (q > 1 ? ' (' + q + ' шт.)' : '');
+    document.getElementById('cSum').textContent = area > 0 ? 'от ' + fmt.format(Math.round(total / 100) * 100) + ' ₽' : 'Введите размер';
+    var box = pm.parentNode, maxW = box.clientWidth - 48, maxH = box.clientHeight - 56;
+    if(w > 0 && h > 0 && maxW > 0){
+      var k = Math.min(maxW / w, maxH / h);
+      pm.style.width = Math.max(12, w * k) + 'px';
+      pm.style.height = Math.max(12, h * k) + 'px';
+      pmLabel.textContent = w + ' × ' + h + ' см';
+    }
+  }
+  [ct, cf, cm, cfc, cs].forEach(function(el){ el.addEventListener('change', calc); });
+  [cw, ch, cq].forEach(function(el){ el.addEventListener('input', calc); });
+  window.addEventListener('resize', calc);
+  calc();
+  document.getElementById('calcCta').addEventListener('click', function(){
+    var c = document.getElementById('comment');
+    if(!c.value) c.value = ct.options[ct.selectedIndex].text + ', ' + (cw.value || '?') + '×' + (ch.value || '?') + ' см' + ((parseInt(cq.value,10) || 1) > 1 ? ', ' + cq.value + ' шт.' : '') + (cf.value !== '0' ? ', рама: ' + cf.options[cf.selectedIndex].text.toLowerCase() : '');
+  });
+
+  // заявка: отправка в Google Apps Script (оттуда в Telegram и/или на почту)
+  // Вставьте сюда адрес веб-приложения Apps Script (…/exec). Пока пусто, заявки не уходят.
+  var LEAD_ENDPOINT = '';
+  var form = document.getElementById('leadForm');
+  var okMsg = document.getElementById('formSuccess');
+  var errMsg = document.getElementById('formError');
+  function shrinkPhoto(file){
+    return new Promise(function(resolve){
+      if(!file || !/^image\//.test(file.type)) return resolve(null);
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function(){
+        var k = Math.min(1, 1600 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL('image/jpeg', 0.82).split(',')[1]);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); resolve(null); };
+      img.src = url;
+    });
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var phone = document.getElementById('phone');
+    var ok = phone.value.replace(/\D/g, '').length >= 10;
+    errMsg.textContent = 'Укажите телефон, чтобы мы могли с вами связаться.';
+    errMsg.hidden = ok;
+    if(!ok){ phone.focus(); return; }
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    shrinkPhoto(document.getElementById('photo').files[0]).then(function(photo){
+      var data = {
+        name: document.getElementById('name').value,
+        phone: phone.value,
+        what: document.getElementById('what').value,
+        comment: document.getElementById('comment').value,
+        photo: photo,
+        page: location.href
+      };
+      if(!LEAD_ENDPOINT) throw new Error('no endpoint');
+      return fetch(LEAD_ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data) });
+    }).then(function(){
+      okMsg.hidden = false;
+      form.reset();
+    }).catch(function(){
+      errMsg.innerHTML = 'Не получилось отправить заявку. Напишите нам <a href="https://vk.ru/zerkalo_39" target="_blank" rel="noopener">ВКонтакте</a>.';
+      errMsg.hidden = false;
+    }).then(function(){ btn.disabled = false; });
+  });
+})();
+</script>
+<script>
+(function(){
+  var root = document.querySelector('.mirall') || document.body;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(reduce) return;
+  // появление при прокрутке
+  if('IntersectionObserver' in window){
+    var groups = ['.section-head', '.services > *', '.custom-grid > *', '.frames', '.mat-grid > *', '.process-row > *', '.terms > *', '.price-grid > *', '.price-list', '.shape-row > *', '.designers', '.faq-grid > *', '.facts > *', '.contact-grid > *', '.spotlight-wrap'];
+    var els = [];
+    groups.forEach(function(sel){ root.querySelectorAll(sel).forEach(function(el, i){ el.classList.add('rv'); el.style.setProperty('--d', (Math.min(i, 5) * 0.08) + 's'); els.push(el); }); });
+    root.classList.add('fx-on');
+    var io = new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    els.forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ els.forEach(function(el){ var r = el.getBoundingClientRect(); if(r.top < innerHeight) el.classList.add('in'); }); }, 60);
+  }
+  if(!fine) return;
+  // 3D-наклон с бликом
+  var cards = root.querySelectorAll('.service, .custom-card, .process-step, .fact, .term, .frame-item, .d-item, .shape-card, .messengers a, .mat-card, .calc, .price-points');
+  cards.forEach(function(el){
+    var max = el.offsetWidth > 500 ? 3 : 7;
+    el.classList.add('tilt');
+    el.addEventListener('pointermove', function(e){
+      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      el.classList.add('is-tilting');
+      el.style.transform = 'perspective(900px) rotateX(' + ((.5 - y) * max).toFixed(2) + 'deg) rotateY(' + ((x - .5) * max).toFixed(2) + 'deg) translateY(-4px)';
+      el.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+    });
+    el.addEventListener('pointerleave', function(){ el.classList.remove('is-tilting'); el.style.transform = ''; });
+  });
+  // свечение за курсором
+  var g = document.createElement('div'); g.className = 'cursor-glow'; g.setAttribute('aria-hidden', 'true'); root.appendChild(g);
+  var raf = 0, mx = 0, my = 0;
+  window.addEventListener('pointermove', function(e){ mx = e.clientX; my = e.clientY; if(!raf) raf = requestAnimationFrame(function(){ g.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)'; raf = 0; }); }, {passive:true});
+  // параллакс фото в первом экране
+  var stage = root.querySelector('.demo-stage');
+  if(stage){
+    var hero = root.querySelector('.hero');
+    hero.addEventListener('pointermove', function(e){ var r = hero.getBoundingClientRect(); var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; stage.style.transform = 'perspective(1200px) rotateY(' + (x * 6).toFixed(2) + 'deg) rotateX(' + (-y * 6).toFixed(2) + 'deg)'; });
+    hero.addEventListener('pointerleave', function(){ stage.style.transform = ''; });
+    stage.style.transition = 'transform .4s cubic-bezier(.2,.7,.2,1)';
+  }
+})();
+</script>
+</body>
+</html>
