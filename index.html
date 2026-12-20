@@ -1181,8 +1181,9 @@
               </div>
               <div class="field"><label for="comment">Размер и пожелания</label><textarea id="comment" name="comment" rows="3" placeholder="Например: арка 60×120 в ванную, тёплый свет"></textarea></div>
               <div class="field"><label for="photo">Фото места или эскиз</label><input id="photo" name="photo" type="file" accept="image/*"><span class="file-hint">Необязательно, но так расчёт будет точнее</span></div>
+              <label class="form-note" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="consent" required style="margin-top:3px;accent-color:#e8c877"><span>Я согласен на <a href="soglasie.html" target="_blank" style="text-decoration:underline">обработку персональных данных</a> и ознакомлен с <a href="privacy.html" target="_blank" style="text-decoration:underline">политикой конфиденциальности</a></span></label>
               <button type="submit" class="btn btn-gold" style="align-self:flex-start">Отправить заявку <span class="arr">→</span></button>
-              <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+              
               <p class="form-success" id="formSuccess" hidden>Спасибо! Заявка принята, скоро свяжемся с вами.</p>
               <p class="form-note" id="formError" hidden>Укажите телефон, чтобы мы могли с вами связаться.</p>
             </form>
@@ -1221,7 +1222,7 @@
     </div>
     <div class="footer-meta">
       <span>© 2026 Миралл. Зеркала с подсветкой в Калининграде с 2012 года.</span>
-      <span>Макет сайта, версия 7</span>
+      <span>ИП Красников Дмитрий Игоревич · ОГРНИП 324390000002640 · ИНН 391602324144 · <a href="privacy.html">Политика конфиденциальности</a></span>
     </div>
   </div>
 </footer>
@@ -1391,6 +1392,10 @@
     errMsg.textContent = 'Укажите телефон, чтобы мы могли с вами связаться.';
     errMsg.hidden = ok;
     if(!ok){ phone.focus(); return; }
+    if(!document.getElementById('consent').checked){
+      errMsg.textContent = 'Отметьте согласие на обработку персональных данных.';
+      errMsg.hidden = false; return;
+    }
     var btn = form.querySelector('button[type="submit"]');
     btn.disabled = true;
     shrinkPhoto(document.getElementById('photo').files[0]).then(function(photo){
