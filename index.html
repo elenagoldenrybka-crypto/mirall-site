@@ -107,6 +107,14 @@
   nav.primary-nav a:hover, nav.primary-nav a:focus-visible{ color:var(--text); background:var(--glass-2); }
   .header-actions{ display:flex; align-items:center; gap:14px; }
   .phone-link{ font-size:.92rem; font-weight:700; white-space:nowrap; }
+  .header-bar .call-btn{ padding:12px 18px; white-space:nowrap; }
+  .call-btn svg{ width:18px; height:18px; fill:var(--gold-2); flex:none; }
+  .call-short{ display:none; }
+  .call-full{ display:none; } .header-bar .call-btn{ width:46px; height:46px; padding:0; }
+  @media (max-width:960px){ .call-full{ display:none; } .call-short{ display:inline; } .header-bar .call-btn{ width:auto; padding:12px 18px; } }
+  @media (max-width:1100px) and (min-width:961px){ .nav-process{ display:none; } }
+  @media (max-width:420px){ .brand-word{ display:none; } }
+  @media (max-width:600px){ .call-short{ display:none; } .header-bar .call-btn{ width:44px; height:44px; padding:0; } .header-actions{ gap:8px; } .header-bar .btn-gold{ padding:11px 15px; font-size:.88rem; } }
   .btn{ display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 26px; border-radius:999px; font-size:.95rem; font-weight:700; border:1px solid transparent; transition:transform .2s ease, box-shadow .25s ease, border-color .2s, color .2s; }
   .btn-gold{ background:linear-gradient(135deg, var(--gold-1), var(--gold-2) 60%, var(--gold-3)); color:var(--ink-on-gold); box-shadow:0 10px 30px -12px var(--glow); }
   .btn-gold:hover, .btn-gold:focus-visible{ transform:translateY(-1px); box-shadow:0 14px 36px -10px var(--glow); }
@@ -633,12 +641,12 @@
         <a href="#services">Изделия</a>
         <a href="#materials">Материалы</a>
         <a href="#price">Цены</a>
-        <a href="#process">Как работаем</a>
+        <a href="#process" class="nav-process">Как работаем</a>
         <a href="#faq">Вопросы</a>
         <a href="#contact">Контакты</a>
       </nav>
       <div class="header-actions">
-        <a href="tel:+79521171824" class="phone-link" data-goal="phone_click">+7 (952) 117-18-24</a>
+        <a href="tel:+79521171824" class="btn btn-ghost call-btn" data-goal="phone_click" title="Позвонить: +7 (952) 117-18-24" aria-label="Позвонить: +7 (952) 117-18-24"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg><span class="call-full">+7 (952) 117-18-24</span><span class="call-short">Позвонить</span></a>
         <a href="#price" class="btn btn-gold">Рассчитать</a>
       </div>
     </div>
