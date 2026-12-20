@@ -1395,6 +1395,7 @@
     btn.disabled = true;
     shrinkPhoto(document.getElementById('photo').files[0]).then(function(photo){
       var data = {
+        source: 'Сайт',
         name: document.getElementById('name').value,
         phone: phone.value,
         what: document.getElementById('what').value,
